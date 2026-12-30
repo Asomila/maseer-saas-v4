@@ -1,0 +1,2214 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="light">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title id="page-title">Maseer - مسير | نظام الإدارة الشامل للمؤسسات التعليمية</title>
+  <meta name="description" content="نظام SaaS متكامل وسريع لإدارة النوادي والجمعيات والمراكز التعليمية">
+  <meta name="theme-color" content="#1e3a8a">
+  <link rel="manifest" href="./manifest.json">
+  <link rel="icon" type="image/svg+xml" href="./icon.svg">
+
+  <!-- Fonts & Icons -->
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+
+  <!-- External Essential Libraries -->
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/exceljs/4.3.0/exceljs.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/html5-qrcode/2.3.8/html5-qrcode.min.js"></script>
+
+  <!-- Stylesheet -->
+  <link rel="stylesheet" href="./style.css">
+</head>
+<body>
+
+  <!-- ================= TOAST NOTIFICATIONS CONTAINER ================= -->
+  <div id="toast-container" class="toast-container no-print" aria-live="polite"></div>
+
+  <!-- ================= LOGIN SCREEN (Redesigned Split-Screen Interactive SaaS) ================= -->
+  <div id="login-screen" class="login-screen no-print">
+    <div class="login-bg-blob blob-1" aria-hidden="true"></div>
+    <div class="login-bg-blob blob-2" aria-hidden="true"></div>
+    <div class="login-bg-grid" aria-hidden="true"></div>
+
+    <div class="login-split-shell">
+      <!-- Showcase / Hero Panel -->
+      <div class="login-hero-panel">
+        <div class="hero-top-pill">
+          <span class="live-pulse-dot"></span>
+          <span>Maseer SaaS v4.0 • Cloud Edition</span>
+        </div>
+
+        <h1 class="hero-main-title" data-i18n="login_hero_title">إدارة مؤسستك التعليمية بذكاء وسرعة فائقة</h1>
+        <p class="hero-main-desc" data-i18n="login_hero_desc">منصة سحابية موحّدة تجمع الطلاب، المالية، بطاقات الـ QR، بوابة أولياء الأمور، وتحويل هاتفك إلى قارئ باركود لاسلكي.</p>
+
+        <div class="hero-feature-grid">
+          <div class="hero-feature-card">
+            <div class="hero-feat-icon" style="background:linear-gradient(135deg,#3b82f6,#1d4ed8);"><i class="fa-solid fa-id-card-clip"></i></div>
+            <div>
+              <h4 data-i18n="login_feat_qr_title">بطاقات QR احترافية</h4>
+              <p data-i18n="login_feat_qr_desc">طباعة جماعية وتصدير PNG</p>
+            </div>
+          </div>
+          <div class="hero-feature-card">
+            <div class="hero-feat-icon" style="background:linear-gradient(135deg,#8b5cf6,#6d28d9);"><i class="fa-solid fa-mobile-screen-button"></i></div>
+            <div>
+              <h4 data-i18n="login_feat_bridge_title">ربط الهاتف بالكمبيوتر</h4>
+              <p data-i18n="login_feat_bridge_desc">حوّل هاتفك لقارئ باركود فوري</p>
+            </div>
+          </div>
+          <div class="hero-feature-card">
+            <div class="hero-feat-icon" style="background:linear-gradient(135deg,#10b981,#047857);"><i class="fa-solid fa-camera"></i></div>
+            <div>
+              <h4 data-i18n="login_feat_parent_title">بوابة أولياء الأمور</h4>
+              <p data-i18n="login_feat_parent_desc">استعلام مباشر بتصوير البطاقة</p>
+            </div>
+          </div>
+          <div class="hero-feature-card">
+            <div class="hero-feat-icon" style="background:linear-gradient(135deg,#f59e0b,#d97706);"><i class="fa-solid fa-globe"></i></div>
+            <div>
+              <h4 data-i18n="login_feat_lang_title">ترجمة كلية 4 لغات</h4>
+              <p data-i18n="login_feat_lang_desc">عربي، فرنسي، إنجليزي، إسباني</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-chips-strip">
+          <span><i class="fa-solid fa-shield-halved"></i> Cloudflare D1</span>
+          <span><i class="fa-solid fa-bolt"></i> Real-Time Sync</span>
+          <span><i class="fa-solid fa-qrcode"></i> QR + Phone Bridge</span>
+        </div>
+      </div>
+
+      <!-- Interactive Auth Card -->
+      <div class="login-auth-card">
+        <div class="login-topbar">
+          <div class="login-lang-pills">
+            <button type="button" class="lang-pill" data-lang-btn="ar" onclick="selectLanguage('ar')">AR</button>
+            <button type="button" class="lang-pill" data-lang-btn="fr" onclick="selectLanguage('fr')">FR</button>
+            <button type="button" class="lang-pill" data-lang-btn="en" onclick="selectLanguage('en')">EN</button>
+            <button type="button" class="lang-pill" data-lang-btn="es" onclick="selectLanguage('es')">ES</button>
+          </div>
+          <button type="button" class="icon-btn" onclick="toggleThemeMode()" data-i18n-title="toggle_theme" title="تغيير المظهر">
+            <i class="fa-solid fa-moon theme-icon-indicator"></i>
+          </button>
+        </div>
+
+        <div class="login-brand-header">
+          <div class="login-org-avatar" id="login-org-avatar">
+            <i class="fa-solid fa-graduation-cap"></i>
+          </div>
+          <div id="login-welcome-org-name" class="login-returning-badge" style="display:none;"></div>
+          <h2 class="login-heading" data-i18n="login_title">تسجيل الدخول إلى مساحة المؤسسة</h2>
+          <p class="login-subheading" data-i18n="app_subtitle">نظام الإدارة الشامل والذكي</p>
+        </div>
+
+        <form id="form-login">
+          <div class="form-group">
+            <label data-i18n="lbl_username">اسم المستخدم</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-user input-lead-icon"></i>
+              <input type="text" id="login-username" class="form-control" required autocomplete="username" data-i18n-placeholder="ph_username" placeholder="أدخل اسم المستخدم">
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_password">كلمة المرور</label>
+            <div class="input-icon-wrap">
+              <i class="fa-solid fa-lock input-lead-icon"></i>
+              <input type="password" id="login-password" class="form-control" required autocomplete="current-password" data-i18n-placeholder="ph_password" placeholder="••••••••">
+              <button type="button" class="password-eye-btn" id="toggle-login-password" onclick="toggleLoginPasswordVisibility()" aria-label="Show/Hide Password">
+                <i class="fa-solid fa-eye" id="login-eye-icon"></i>
+              </button>
+            </div>
+            <div id="login-capslock-warn" class="capslock-warn" style="display:none;">
+              <i class="fa-solid fa-triangle-exclamation"></i>
+              <span data-i18n="warn_capslock">تنبيه: زر الحروف الكبيرة (Caps Lock) مفعّل</span>
+            </div>
+          </div>
+
+          <div class="login-options-row">
+            <label class="checkbox-group" style="margin-top:0;">
+              <input type="checkbox" id="login-remember-user">
+              <span data-i18n="lbl_remember_username">تذكّر اسم المستخدم</span>
+            </label>
+          </div>
+
+          <div id="login-error" class="login-error-box" style="display:none;"></div>
+
+          <button type="submit" id="login-submit-btn" class="btn btn-primary login-submit-gradient">
+            <i class="fa-solid fa-right-to-bracket"></i> <span data-i18n="btn_login">دخول</span>
+          </button>
+        </form>
+
+        <div class="login-divider"><span data-i18n="or_label">أو</span></div>
+
+        <div class="login-quick-actions">
+          <button type="button" class="btn btn-secondary login-quick-btn" onclick="openParentPortalModal(true)">
+            <i class="fa-solid fa-users-viewfinder" style="color:var(--primary);"></i>
+            <span data-i18n="btn_public_parent_portal">بوابة أولياء الأمور — استعلام عن طالب</span>
+          </button>
+          <button type="button" class="btn login-quick-btn login-scanner-shortcut" onclick="openPhoneScannerMode(true)">
+            <i class="fa-solid fa-mobile-screen-button"></i>
+            <span data-i18n="btn_login_phone_scanner">فتح الهاتف كقارئ باركود لاسلكي (ربط بالكمبيوتر)</span>
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= PUBLIC ONLINE REGISTRATION SCREEN (/?register=ORG) ================= -->
+  <div id="public-register-screen" class="public-register-screen no-print" style="display:none;">
+    <div class="public-register-card">
+      <div style="text-align:center;margin-bottom:18px;">
+        <div class="login-org-avatar" id="pub-reg-org-logo" style="margin:0 auto 10px;">
+          <i class="fa-solid fa-graduation-cap"></i>
+        </div>
+        <h2 id="pub-reg-org-name" style="font-size:20px;font-weight:900;">التسجيل الإلكتروني</h2>
+        <p class="muted-small" data-i18n="pub_reg_subtitle">املأ بيانات الطالب لاختيار الفصول وإرسال طلب التسجيل مباشرة إلى المؤسسة</p>
+      </div>
+      <form id="form-public-register" onsubmit="submitPublicRegistration(event)">
+        <div class="form-group">
+          <label data-i18n="th_full_name">الاسم الكامل للطالب</label>
+          <input type="text" id="pub-reg-student-name" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_parent_name">اسم ولي الأمر</label>
+            <input type="text" id="pub-reg-parent-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_phone">رقم الهاتف</label>
+            <input type="text" id="pub-reg-phone" class="form-control" dir="ltr" required>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_select_multi_classes">اختر الفصول / المواد</label>
+          <div class="class-checkbox-list" id="pub-reg-classes-list"></div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_notes">ملاحظات (اختياري)</label>
+          <textarea id="pub-reg-notes" class="form-control" rows="2"></textarea>
+        </div>
+        <input type="text" id="pub-reg-website" name="website" tabindex="-1" autocomplete="off" style="position:absolute;left:-9999px;opacity:0;" aria-hidden="true">
+        <button type="submit" id="btn-pub-reg-submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_submit_reg">إرسال طلب التسجيل</button>
+      </form>
+      <div id="pub-reg-success" class="info-callout-box" style="display:none;margin-top:14px;background:var(--success-bg);color:var(--success-text);border-color:var(--success);">
+        <i class="fa-solid fa-circle-check"></i>
+        <span data-i18n="pub_reg_success_msg">تم إرسال طلب التسجيل بنجاح! سيتم التواصل معك قريباً من طرف الإدارة.</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- Mobile Menu Toggle Button -->
+  <button class="mobile-toggle no-print" style="display:none;" onclick="document.querySelector('.sidebar').classList.toggle('open')" aria-label="Toggle Menu">
+    <i class="fa-solid fa-bars"></i>
+  </button>
+
+  <!-- ================= SIDEBAR ================= -->
+  <aside class="sidebar no-print" style="display:none;">
+    <div class="sidebar-header">
+      <div id="sidebar-org-logo-wrap" class="sidebar-org-logo-wrap" style="display:none;">
+        <img id="sidebar-org-logo" alt="Logo">
+      </div>
+      <div class="brand-badge"><i class="fa-solid fa-graduation-cap"></i> Maseer SaaS</div>
+      <h2 id="org-display-sidebar">نادي رؤى لدعم والتفوق</h2>
+      <p id="app-subtitle-sidebar" data-i18n="app_subtitle">نظام الإدارة الشامل والذكي</p>
+      <div id="sidebar-user-role-badge" class="sidebar-user-role-badge" style="display:none;"></div>
+    </div>
+
+    <ul class="sidebar-menu">
+      <li>
+        <a onclick="switchSection('dashboard')" id="nav-dashboard" class="active">
+          <i class="fa-solid fa-chart-pie"></i> <span data-i18n="menu_dashboard">لوحة القيادة</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('classes')" id="nav-classes">
+          <i class="fa-solid fa-layer-group"></i> <span data-i18n="menu_classes">إدارة الفصول</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('students')" id="nav-students">
+          <i class="fa-solid fa-user-graduate"></i> <span data-i18n="menu_students">إدارة الطلاب</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('staff')" id="nav-staff">
+          <i class="fa-solid fa-user-tie"></i> <span data-i18n="menu_staff">الموظفون والمعلمون</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('attendance')" id="nav-attendance">
+          <i class="fa-solid fa-calendar-check"></i> <span data-i18n="menu_attendance">الحضور والغياب</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('timetable')" id="nav-timetable">
+          <i class="fa-solid fa-calendar-week"></i> <span data-i18n="menu_timetable">الجدول الأسبوعي</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('events')" id="nav-events">
+          <i class="fa-solid fa-bus"></i> <span data-i18n="menu_events">الدورات والرحلات</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('finance')" id="nav-finance">
+          <i class="fa-solid fa-wallet"></i> <span data-i18n="menu_finance">المالية والرسوم</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('deleted-debts')" id="nav-deleted-debts">
+          <i class="fa-solid fa-user-slash"></i> <span data-i18n="menu_archive">أرشيف الديون المحذوفة</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('admin-team')" id="nav-admin-team">
+          <i class="fa-solid fa-shield-halved"></i> <span data-i18n="menu_admin_team">الفريق وسجل التدقيق</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="switchSection('reports')" id="nav-reports">
+          <i class="fa-solid fa-sliders"></i> <span data-i18n="menu_reports">التقارير والإعدادات</span>
+        </a>
+      </li>
+
+      <li style="margin-top: 14px; border-top: 1px solid #1e293b; padding-top: 12px;">
+        <a onclick="openQRScannerModal()" class="btn-purple sidebar-cta">
+          <i class="fa-solid fa-qrcode"></i> <span data-i18n="menu_qr_scan">تحضير بالباركود (QR)</span>
+        </a>
+      </li>
+      <li>
+        <a onclick="openParentPortalModal(false)" class="sidebar-cta-secondary">
+          <i class="fa-solid fa-users"></i> <span data-i18n="menu_parent_portal">بوابة أولياء الأمور</span>
+        </a>
+      </li>
+    </ul>
+
+    <div class="sidebar-footer">
+      <button type="button" class="btn-sidebar-logout" onclick="handleLogout()">
+        <i class="fa-solid fa-arrow-right-from-bracket"></i> <span data-i18n="btn_logout">تسجيل الخروج</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- ================= MAIN WRAPPER ================= -->
+  <main class="main-wrapper no-print-custom" style="display:none;">
+    <header class="no-print">
+      <div class="header-title">
+        <h1 id="current-section-title">لوحة القيادة</h1>
+        <div id="autosave-indicator" class="auto-save-indicator">
+          <i class="fa-solid fa-cloud" id="autosave-icon"></i>
+          <span id="autosave-text" data-i18n="status_synced">متزامن</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <span id="current-date" class="header-date"></span>
+        <button type="button" id="offline-queue-pill" class="offline-queue-pill" style="display:none;" onclick="flushOfflineScanQueue()" title="Sync Queue">
+          <i class="fa-solid fa-cloud-arrow-up"></i> <span id="offline-queue-count">0</span>
+        </button>
+        <button type="button" class="icon-btn cmd-k-trigger" onclick="openCommandPalette()" title="بحث سريع (Ctrl+K)">
+          <i class="fa-solid fa-magnifying-glass"></i>
+        </button>
+
+        <button type="button" class="btn btn-purple btn-sm" onclick="openQRScannerModal()">
+          <i class="fa-solid fa-qrcode"></i> <span data-i18n="btn_quick_qr">ماسح QR</span>
+        </button>
+
+        <button type="button" class="icon-btn" id="theme-toggle-btn" onclick="toggleThemeMode()" data-i18n-title="toggle_theme" title="تغيير المظهر">
+          <i class="fa-solid fa-moon theme-icon-indicator"></i>
+        </button>
+
+        <!-- Custom Language Dropdown -->
+        <div class="custom-dropdown-wrap" id="lang-dropdown-wrap">
+          <button type="button" class="lang-dropdown-btn" onclick="toggleLanguageDropdown()">
+            <span id="current-lang-label">🇩🇿 العربية (AR)</span>
+            <i class="fa-solid fa-chevron-down" style="font-size:10px;"></i>
+          </button>
+          <ul class="lang-dropdown-menu" id="lang-dropdown-menu">
+            <li onclick="selectLanguage('ar')">🇩🇿 العربية (AR)</li>
+            <li onclick="selectLanguage('fr')">🇫🇷 Français (FR)</li>
+            <li onclick="selectLanguage('en')">🇬🇧 English (EN)</li>
+            <li onclick="selectLanguage('es')">🇪🇸 Español (ES)</li>
+          </ul>
+        </div>
+      </div>
+    </header>
+
+    <!-- Global Admin Broadcast Banner (Managed from Telegram) -->
+    <div id="global-broadcast-banner" class="global-broadcast-banner no-print" style="display:none;">
+      <div style="display:flex;align-items:center;gap:8px;">
+        <i class="fa-solid fa-bullhorn"></i>
+        <span id="global-broadcast-text"></span>
+      </div>
+      <button type="button" onclick="dismissGlobalBroadcast()" aria-label="Dismiss">✕</button>
+    </div>
+
+    <div id="app-update-banner" class="app-update-banner no-print" style="display:none;">
+      <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+        <i class="fa-solid fa-cloud-arrow-down"></i>
+        <span id="app-update-text"></span>
+      </div>
+      <div style="display:flex;gap:8px;align-items:center;">
+        <a id="app-update-link" href="#" target="_blank" rel="noopener" class="btn btn-sm btn-success" data-i18n="btn_download_update">تحميل التحديث</a>
+        <button type="button" onclick="document.getElementById('app-update-banner').style.display='none'" aria-label="Dismiss">✕</button>
+      </div>
+    </div>
+
+    <div class="content-area">
+
+      <!-- 1. لوحة القيادة (Dashboard) -->
+      <section id="dashboard" class="page-section active">
+        <div class="stats-grid">
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--primary);"><i class="fa-solid fa-user-graduate"></i></div>
+            <div class="stat-details"><h3 id="dash-students">0</h3><p data-i18n="stat_active_students">إجمالي الطلاب النشطين</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--purple);"><i class="fa-solid fa-layer-group"></i></div>
+            <div class="stat-details"><h3 id="dash-classes">0</h3><p data-i18n="stat_total_classes">عدد الفصول المسجلة</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#0ea5e9;"><i class="fa-solid fa-user-tie"></i></div>
+            <div class="stat-details"><h3 id="dash-staff">0</h3><p data-i18n="stat_total_staff">إجمالي الموظفين</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--success);"><i class="fa-solid fa-arrow-trend-up"></i></div>
+            <div class="stat-details"><h3 id="dash-income">0</h3><p data-i18n="stat_total_income">إجمالي المداخيل</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#f97316;"><i class="fa-solid fa-arrow-trend-down"></i></div>
+            <div class="stat-details"><h3 id="dash-expenses">0</h3><p data-i18n="stat_total_expenses">إجمالي المصروفات</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#14b8a6;"><i class="fa-solid fa-scale-balanced"></i></div>
+            <div class="stat-details"><h3 id="dash-net">0</h3><p data-i18n="stat_net_balance">الرصيد الصافي</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--danger);"><i class="fa-solid fa-hand-holding-dollar"></i></div>
+            <div class="stat-details"><h3 id="dash-pending">0</h3><p data-i18n="stat_pending_debts">إجمالي الديون المتبقية</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:var(--warning);"><i class="fa-solid fa-triangle-exclamation"></i></div>
+            <div class="stat-details"><h3 id="dash-debtors">0</h3><p data-i18n="stat_late_students">طلاب متأخرون عن السداد</p></div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-icon" style="background:#dc2626;"><i class="fa-solid fa-hourglass-end"></i></div>
+            <div class="stat-details"><h3 id="dash-expired-sessions">0</h3><p data-i18n="stat_expired_sessions">اشتراكات حصص منتهية</p></div>
+          </div>
+        </div>
+
+        <!-- Today's Scheduled Sessions Widget -->
+        <div class="card today-sessions-card">
+          <div class="card-header" style="margin-bottom:10px;">
+            <h3 style="display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-clock" style="color:var(--purple);"></i>
+              <span data-i18n="dash_today_sessions_title">حصص اليوم المجدولة</span>
+            </h3>
+            <button type="button" class="btn btn-secondary btn-sm" onclick="switchSection('timetable')" data-i18n="btn_view_timetable">عرض الجدول الكامل</button>
+          </div>
+          <div id="dash-today-sessions" class="today-sessions-strip"></div>
+        </div>
+
+        <!-- Collection Rate Overview Bar -->
+        <div class="card collection-overview-card">
+          <div class="collection-overview-header">
+            <div>
+              <h4 data-i18n="dash_collection_title">مؤشر التحصيل المالي للرسوم</h4>
+              <p class="muted-small" data-i18n="dash_collection_desc">نسبة الرسوم المحصّلة فعلياً من إجمالي رسوم الطلاب المسجلين</p>
+            </div>
+            <span id="dash-collection-pct" class="badge badge-info" style="font-size:14px;padding:6px 14px;">0%</span>
+          </div>
+          <div class="collection-track">
+            <div id="dash-collection-bar" class="collection-fill" style="width:0%;"></div>
+          </div>
+        </div>
+
+        <!-- Monthly Analytics Charts (Admin Only) -->
+        <div id="dash-analytics-card" class="analytics-grid" style="margin-bottom:18px;">
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-chart-column" style="color:var(--primary);"></i>
+              <span data-i18n="chart_income_vs_expense">المداخيل مقابل المصروفات (آخر 6 أشهر)</span>
+            </h4>
+            <div id="dash-finance-chart" class="bar-chart-wrap"></div>
+            <div style="display:flex;gap:14px;justify-content:center;margin-top:8px;font-size:11.5px;font-weight:700;">
+              <span style="color:var(--success);">● <span data-i18n="opt_income_only">المداخيل</span></span>
+              <span style="color:var(--danger);">● <span data-i18n="opt_expense_only">المصروفات</span></span>
+            </div>
+          </div>
+          <div class="card" style="margin-bottom:0;">
+            <h4 style="margin-bottom:10px;display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-trophy" style="color:#f59e0b;"></i>
+              <span data-i18n="chart_top_classes">أكثر الفصول تحقيقا للمداخيل</span>
+            </h4>
+            <div id="dash-classes-chart"></div>
+          </div>
+        </div>
+
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="dash_recent_title">أحدث الطلاب المسجلين</h3>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-purple btn-sm" onclick="openQRScannerModal()">
+                <i class="fa-solid fa-camera"></i> <span data-i18n="menu_qr_scan">تحضير بالباركود (QR)</span>
+              </button>
+              <button class="btn btn-primary btn-sm" onclick="switchSection('students')" data-i18n="btn_view_all">عرض الكل</button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_student_name">اسم الطالب</th>
+                  <th data-i18n="th_classes">الفصول</th>
+                  <th data-i18n="th_total_fee">الرسوم</th>
+                  <th data-i18n="th_paid">المسدد</th>
+                  <th data-i18n="th_financial_status">الحالة المالية</th>
+                </tr>
+              </thead>
+              <tbody id="dash-recent-students"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 2. إدارة الفصول (Classes) -->
+      <section id="classes" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="classes_manage_title">إدارة الفصول والدورات الدراسية</h3>
+            <button type="button" class="btn btn-primary" id="btn-add-class" onclick="openClassModal()">
+              <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_class">إضافة فصل جديد</span>
+            </button>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="th_class_name">اسم الفصل / المجموعة</th>
+                  <th data-i18n="th_default_price">السعر الافتراضي</th>
+                  <th data-i18n="th_monthly_sessions">عدد حصص الشهر</th>
+                  <th data-i18n="th_student_count">عدد الطلاب</th>
+                  <th data-i18n="th_actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="classes-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 3. إدارة الطلاب (Students) -->
+      <section id="students" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="toolbar-filters">
+              <input type="text" id="search-student" class="form-control" style="margin-top:0;max-width:230px;" data-i18n-placeholder="ph_search_student" placeholder="بحث بالاسم أو ولي الأمر أو الرمز..." oninput="renderStudents()">
+              <select id="filter-class" class="form-select" style="margin-top:0;max-width:190px;" onchange="renderStudents()">
+                <option value="" data-i18n="opt_all_classes">جميع الفصول</option>
+              </select>
+              <label class="checkbox-group" style="margin-top:0;">
+                <input type="checkbox" id="filter-debt-only" onchange="renderStudents()"> <span data-i18n="filter_debt_only">إظهار المتأخرين فقط</span>
+              </label>
+            </div>
+            <div style="display:flex;gap:8px;flex-wrap:wrap;">
+              <button class="btn btn-danger btn-sm" id="btn-quick-renewals" onclick="openQuickRenewalsModal()">
+                <i class="fa-solid fa-bolt"></i> <span data-i18n="btn_quick_renewals">التجديدات السريعة</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" id="btn-reg-requests" onclick="openRegistrationsModal()">
+                <i class="fa-solid fa-inbox"></i> <span data-i18n="btn_reg_requests">طلبات التسجيل</span>
+                <span id="pending-reg-badge" class="reg-badge-pill" style="display:none;">0</span>
+              </button>
+              <button class="btn btn-secondary btn-sm" onclick="copyPublicRegisterLink()">
+                <i class="fa-solid fa-link"></i> <span data-i18n="btn_copy_reg_link">رابط التسجيل</span>
+              </button>
+              <button class="btn btn-success btn-sm" id="btn-bulk-import" onclick="openBulkImportModal()">
+                <i class="fa-solid fa-file-import"></i> <span data-i18n="btn_import_excel">استيراد Excel</span>
+              </button>
+              <button class="btn btn-warning" id="btn-start-new-month" onclick="openNewMonthModal()">
+                <i class="fa-solid fa-calendar-plus"></i> <span data-i18n="btn_new_month">بداية شهر جديد</span>
+              </button>
+              <button class="btn btn-purple" onclick="printBulkQRCards()">
+                <i class="fa-solid fa-id-card"></i> <span data-i18n="btn_bulk_print_qr">طباعة بطاقات QR</span>
+              </button>
+              <button class="btn btn-primary" id="btn-add-student" onclick="openStudentModal()">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_student">إضافة طالب جديد</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="th_full_name">الاسم الكامل</th>
+                  <th data-i18n="th_classes">الفصول</th>
+                  <th data-i18n="th_sessions_remaining">الحصص المتبقية</th>
+                  <th data-i18n="th_parent_name">ولي الأمر</th>
+                  <th data-i18n="th_phone">الهاتف</th>
+                  <th data-i18n="th_total_fee">إجمالي الرسوم</th>
+                  <th data-i18n="th_paid">المسدد</th>
+                  <th data-i18n="th_financial_status">الحالة المالية</th>
+                  <th data-i18n="th_attendance_pct">نسبة الحضور</th>
+                  <th data-i18n="th_data_accuracy">دقة البيانات</th>
+                  <th data-i18n="th_actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="students-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 4. إدارة الموظفين (Staff) -->
+      <section id="staff" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <input type="text" id="search-staff" class="form-control" style="max-width:250px;margin-top:0;" data-i18n-placeholder="ph_search_staff" placeholder="بحث عن موظف..." oninput="renderStaff()">
+            <div style="display:flex;gap:8px;flex-wrap:wrap;align-items:center;">
+              <input type="month" id="payroll-month" class="form-control" style="margin-top:0;max-width:155px;">
+              <button type="button" class="btn btn-success btn-sm" id="btn-calc-payroll" onclick="loadTeacherPayroll()">
+                <i class="fa-solid fa-calculator"></i> <span data-i18n="btn_calc_payroll">حساب رواتب الشهر</span>
+              </button>
+              <button type="button" class="btn btn-primary" id="btn-add-staff" onclick="openStaffModal()">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_staff">إضافة موظف جديد</span>
+              </button>
+            </div>
+          </div>
+          <div id="payroll-summary-panel" style="display:none;margin-bottom:16px;padding:14px;background:var(--card-subtle);border:1px solid var(--border-color);border-radius:12px;"></div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th data-i18n="th_name">الاسم</th>
+                  <th data-i18n="th_role">الوظيفة / التخصص</th>
+                  <th data-i18n="th_phone">رقم الهاتف</th>
+                  <th data-i18n="th_monthly_salary">الراتب الشهري</th>
+                  <th data-i18n="th_data_accuracy">دقة البيانات</th>
+                  <th data-i18n="th_actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="staff-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 5. الحضور والغياب (Attendance) -->
+      <section id="attendance" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <div class="form-row" style="flex:1;">
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lbl_session_date">تاريخ الجلسة:</label>
+                <input type="date" id="attendance-date" class="form-control" onchange="loadAttendance()">
+              </div>
+              <div class="form-group" style="margin-bottom:0;">
+                <label data-i18n="lbl_select_class">اختر الفصل:</label>
+                <select id="attendance-class" class="form-select" onchange="loadAttendance()"></select>
+              </div>
+            </div>
+            <div style="display:flex;gap:8px;align-items:flex-end;flex-wrap:wrap;">
+              <button class="btn btn-purple" onclick="openQRScannerModal()">
+                <i class="fa-solid fa-qrcode"></i> <span data-i18n="menu_qr_scan">تحضير بالباركود (QR)</span>
+              </button>
+              <button class="btn btn-warning" onclick="openAbsentNotifyModal()">
+                <i class="fa-solid fa-bell"></i> <span data-i18n="btn_notify_absents">إشعار الغائبين اليوم</span>
+              </button>
+              <button class="btn btn-secondary" onclick="markAllPresent()">
+                <i class="fa-solid fa-check-double"></i> <span data-i18n="btn_mark_all_present">تحديد الكل حاضر ✓</span>
+              </button>
+              <button class="btn btn-success" onclick="saveAttendance()">
+                <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btn_save_attendance">حفظ الحضور</span>
+              </button>
+            </div>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_student">الطالب</th>
+                  <th data-i18n="th_sessions_remaining">الحصص المتبقية</th>
+                  <th data-i18n="th_total_attendance">نسبة حضوره الإجمالية</th>
+                  <th data-i18n="th_today_status">الحالة اليوم</th>
+                </tr>
+              </thead>
+              <tbody id="attendance-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 6. المالية والرسوم (Finance) -->
+      <section id="finance" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="finance_history_title">سجل المعاملات المالية</h3>
+            <button class="btn btn-primary" onclick="openTransactionModal()">
+              <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_transaction">تسجيل دفعة / مصروف</span>
+            </button>
+          </div>
+
+          <div class="finance-filter-bar">
+            <input type="text" id="finance-search" class="form-control" style="margin-top:0;max-width:240px;" data-i18n-placeholder="ph_search_finance" placeholder="بحث بالبيان أو الطالب..." oninput="renderFinance()">
+            <select id="finance-filter-type" class="form-select" style="margin-top:0;max-width:180px;" onchange="renderFinance()">
+              <option value="all" data-i18n="opt_all_transactions">كل المعاملات</option>
+              <option value="income" data-i18n="opt_income_only">المداخيل فقط</option>
+              <option value="expense" data-i18n="opt_expense_only">المصروفات فقط</option>
+            </select>
+            <div class="finance-mini-pills">
+              <span class="badge badge-success" id="fin-sum-income">0</span>
+              <span class="badge badge-danger" id="fin-sum-expense">0</span>
+              <span class="badge badge-info" id="fin-sum-net">0</span>
+            </div>
+          </div>
+
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_date">التاريخ</th>
+                  <th data-i18n="th_type">النوع</th>
+                  <th data-i18n="th_description">البيان</th>
+                  <th data-i18n="th_amount">المبلغ</th>
+                  <th data-i18n="th_notes">ملاحظات</th>
+                  <th data-i18n="th_receipt">وصل</th>
+                  <th data-i18n="th_delete">حذف</th>
+                </tr>
+              </thead>
+              <tbody id="finance-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 7. أرشيف الديون المحذوفة (Deleted Debts) -->
+      <section id="deleted-debts" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <h3 data-i18n="archive_title">أرشيف الديون للطلاب المحذوفين</h3>
+          </div>
+          <div class="table-wrap">
+            <table>
+              <thead>
+                <tr>
+                  <th data-i18n="th_name">الاسم</th>
+                  <th data-i18n="th_classes">الفصول</th>
+                  <th data-i18n="th_parent_name">ولي الأمر</th>
+                  <th data-i18n="th_phone">الهاتف</th>
+                  <th data-i18n="th_total_fee">الرسوم</th>
+                  <th data-i18n="th_paid">المسدد</th>
+                  <th data-i18n="th_remaining_debt">المتبقي (دين)</th>
+                  <th data-i18n="th_delete_date">تاريخ الحذف</th>
+                  <th data-i18n="th_actions">الإجراءات</th>
+                </tr>
+              </thead>
+              <tbody id="deleted-debts-table-body"></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
+      <!-- 8. التقارير والإعدادات (Reports & Settings) -->
+      <section id="reports" class="page-section">
+        <!-- Current Subscription Plan & Upgrade Request Card -->
+        <div class="card plan-overview-card" id="settings-plan-card">
+          <div class="card-header" style="margin-bottom:14px;">
+            <div>
+              <h3 style="display:flex;align-items:center;gap:8px;">
+                <i class="fa-solid fa-crown" style="color:#f59e0b;"></i>
+                <span data-i18n="plan_card_title">باقتك الحالية واشتراك المؤسسة</span>
+              </h3>
+              <p class="muted-small" id="plan-expiry-text">-</p>
+            </div>
+            <button type="button" class="btn btn-purple" onclick="openPlanUpgradeModal()">
+              <i class="fa-solid fa-rocket"></i> <span data-i18n="btn_request_upgrade">طلب ترقية الباقة</span>
+            </button>
+          </div>
+          <div class="plan-usage-wrap">
+            <div style="display:flex;justify-content:space-between;font-size:13px;font-weight:700;margin-bottom:6px;">
+              <span data-i18n="plan_usage_label">استخدام سعة الطلاب</span>
+              <span id="plan-usage-text">0 / 0</span>
+            </div>
+            <div class="collection-track">
+              <div id="plan-usage-bar" class="collection-fill" style="width:0%;"></div>
+            </div>
+          </div>
+          <div id="plan-packages-grid" class="plan-tier-grid"></div>
+          <div class="license-redeem-bar">
+            <input type="text" id="redeem-license-input" class="form-control" style="margin-top:0;flex:1;min-width:200px;font-family:monospace;font-weight:800;text-transform:uppercase;" dir="ltr" data-i18n-placeholder="ph_license_code" placeholder="MASEER-PRO-30D-XXXX">
+            <button type="button" id="btn-redeem-license" class="btn btn-success" onclick="redeemLicenseCode()">
+              <i class="fa-solid fa-key"></i> <span data-i18n="btn_redeem_code">تفعيل الكود</span>
+            </button>
+          </div>
+        </div>
+
+        <div class="card">
+          <h3 data-i18n="settings_org_title">إعدادات المؤسسة</h3>
+          <div class="form-row" style="margin-top:20px;">
+            <div class="form-group">
+              <label data-i18n="lbl_org_name">اسم الجمعية / المؤسسة</label>
+              <div style="display:flex;gap:10px;">
+                <input type="text" id="setting-org-name" class="form-control" style="margin-top:0;">
+                <button id="btn-save-org-name" class="btn btn-primary" onclick="updateOrgName()" data-i18n="btn_save">حفظ</button>
+              </div>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lbl_debt_threshold">حد إنذار الديون</label>
+              <div style="display:flex;gap:10px;">
+                <input type="number" id="setting-debt-threshold" class="form-control" style="margin-top:0;">
+                <button id="btn-save-debt-threshold" class="btn btn-primary" onclick="saveDebtThreshold()" data-i18n="btn_save">حفظ</button>
+              </div>
+            </div>
+          </div>
+
+          <!-- Institution Logo Upload -->
+          <div class="org-logo-settings-card">
+            <div class="org-logo-preview-box" id="setting-org-logo-preview">
+              <i class="fa-solid fa-school"></i>
+            </div>
+            <div style="flex:1;min-width:200px;">
+              <h4 style="font-size:14.5px;font-weight:800;margin-bottom:3px;" data-i18n="lbl_org_logo">صورة / شعار المؤسسة</h4>
+              <p class="muted-small" data-i18n="org_logo_desc">يظهر الشعار في القائمة الجانبية، بطاقات الطلاب QR، وصولات الاستلام، وصفحة الدخول وبوابة الأولياء.</p>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:10px;">
+                <label class="btn btn-primary btn-sm" style="cursor:pointer;margin:0;" id="btn-upload-org-logo">
+                  <i class="fa-solid fa-image"></i> <span data-i18n="btn_upload_logo">رفع شعار المؤسسة</span>
+                  <input type="file" id="setting-org-logo-input" accept="image/*" style="display:none;" onchange="handleOrgLogoUpload(event)">
+                </label>
+                <button type="button" class="btn btn-danger btn-sm" id="btn-remove-org-logo" style="display:none;" onclick="removeOrgLogo()">
+                  <i class="fa-solid fa-trash"></i> <span data-i18n="btn_remove_logo">حذف الشعار</span>
+                </button>
+              </div>
+            </div>
+          </div>
+
+          <!-- PC ↔ Phone Wireless Barcode Scanner Bridge Card in Settings -->
+          <div class="settings-bridge-card">
+            <div class="settings-bridge-info">
+              <div class="bridge-icon-badge"><i class="fa-solid fa-mobile-screen-button"></i><i class="fa-solid fa-link" style="font-size:12px;"></i><i class="fa-solid fa-desktop"></i></div>
+              <div>
+                <h4 data-i18n="settings_bridge_title">الربط الذكي بين الهاتف والكمبيوتر (قارئ باركود لاسلكي)</h4>
+                <p class="muted-small" data-i18n="settings_bridge_desc">إذا لم تتوفر المؤسسة على قارئ باركود USB، حوّل أي هاتف إلى قارئ باركود فوري يرسل التحضير مباشرة لشاشة الكمبيوتر.</p>
+              </div>
+            </div>
+            <div class="settings-bridge-actions">
+              <button type="button" class="btn btn-purple" onclick="openPhoneScannerMode(false)">
+                <i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="btn_turn_phone_scanner">تفعيل هذا الهاتف كقارئ باركود</span>
+              </button>
+              <button type="button" class="btn btn-primary" onclick="openQRScannerModal('phone_bridge')">
+                <i class="fa-solid fa-desktop"></i> <span data-i18n="btn_pair_phone_to_pc">ربط هاتف بهذا الكمبيوتر</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group" style="margin-top:6px;">
+            <label data-i18n="lbl_qr_card_theme">تصميم ولون بطاقة الطالب (QR ID Card)</label>
+            <div class="qr-theme-selector" style="justify-content:flex-start;margin-top:8px;">
+              <button type="button" class="qr-theme-chip" data-qr-theme="royal" onclick="setQRCardTheme('royal')">
+                <span class="swatch swatch-royal"></span> <span data-i18n="theme_royal">كحلي ملكي</span>
+              </button>
+              <button type="button" class="qr-theme-chip" data-qr-theme="emerald" onclick="setQRCardTheme('emerald')">
+                <span class="swatch swatch-emerald"></span> <span data-i18n="theme_emerald">زمردي</span>
+              </button>
+              <button type="button" class="qr-theme-chip" data-qr-theme="violet" onclick="setQRCardTheme('violet')">
+                <span class="swatch swatch-violet"></span> <span data-i18n="theme_violet">بنفسجي عصري</span>
+              </button>
+              <button type="button" class="qr-theme-chip" data-qr-theme="slate" onclick="setQRCardTheme('slate')">
+                <span class="swatch swatch-slate"></span> <span data-i18n="theme_slate">داكن ذهبي</span>
+              </button>
+            </div>
+          </div>
+
+          <div class="form-group">
+            <label data-i18n="lbl_receipt_terms">الشروط والأحكام القانونية (تظهر أسفل وصل الاستلام المطبوع)</label>
+            <textarea id="setting-receipt-terms" class="form-control" rows="3" style="resize:vertical;"></textarea>
+            <button id="btn-save-terms" class="btn btn-primary" style="margin-top:8px;" onclick="saveReceiptTerms()" data-i18n="btn_save_terms">حفظ الشروط</button>
+          </div>
+
+          <div class="form-row" style="margin-top:14px;">
+            <div class="form-group">
+              <label data-i18n="lbl_receipt_format">صيغة طباعة الوصل</label>
+              <select id="setting-receipt-format" class="form-select">
+                <option value="a4">A4 رسمي</option>
+                <option value="thermal80">حراري POS — 80mm</option>
+                <option value="thermal58">حراري POS — 58mm</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label data-i18n="lbl_timezone_offset">المنطقة الزمنية</label>
+              <select id="setting-timezone-offset" class="form-select">
+                <option value="60">الجزائر / تونس / المغرب (UTC+1)</option>
+                <option value="0">غرينتش (UTC+0)</option>
+                <option value="120">مصر / ليبيا (UTC+2)</option>
+                <option value="180">السعودية / العراق / قطر (UTC+3)</option>
+                <option value="240">الإمارات / عُمان (UTC+4)</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="org-telegram-settings-card">
+            <div style="display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:8px;margin-bottom:10px;">
+              <div>
+                <h4 style="font-size:14.5px;font-weight:800;display:flex;align-items:center;gap:7px;">
+                  <i class="fa-brands fa-telegram" style="color:#0ea5e9;"></i>
+                  <span data-i18n="lbl_org_tg_title">بوت تيليجرام الخاص بمؤسستك (اختياري)</span>
+                </h4>
+                <p class="muted-small" data-i18n="lbl_org_tg_desc">تصل إليه ملخصات الغياب اليومية لمؤسستك فقط (منفصل عن بوت المطور).</p>
+              </div>
+              <span id="org-tg-status-badge" class="badge badge-warning">غير مرتبط</span>
+            </div>
+            <div class="form-row">
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Bot Token</label>
+                <input type="password" id="setting-org-tg-token" class="form-control" dir="ltr" placeholder="123456:ABC-DEF..." autocomplete="off">
+              </div>
+              <div class="form-group" style="margin-bottom:8px;">
+                <label>Chat ID</label>
+                <input type="text" id="setting-org-tg-chat" class="form-control" dir="ltr" placeholder="-100123456789">
+              </div>
+            </div>
+            <button type="button" id="btn-save-org-extra-settings" class="btn btn-primary btn-sm" onclick="saveOrgExtraSettings()">
+              <i class="fa-solid fa-floppy-disk"></i> <span data-i18n="btn_save">حفظ</span>
+            </button>
+          </div>
+
+          <hr style="margin:25px 0;border:none;border-top:1px solid var(--border-color);">
+          <h3 data-i18n="settings_backup_title">التقارير والتصدير والنسخ الاحتياطي المشفر</h3>
+          <p style="color:var(--text-muted);margin:10px 0 20px;" data-i18n="settings_backup_desc">
+            يمكنك تصدير البيانات أو طباعتها فوراً، أو أخذ / استرجاع نسخة احتياطية كاملة بصيغة JSON مشفرة.
+          </p>
+          <div style="display:flex;gap:12px;flex-wrap:wrap;">
+            <button class="btn btn-primary" onclick="printCurrentSection()">
+              <i class="fa-solid fa-print"></i> <span data-i18n="btn_print_page">طباعة الصفحة الحالية</span>
+            </button>
+            <button class="btn btn-purple" onclick="printBulkQRCards()">
+              <i class="fa-solid fa-id-card"></i> <span data-i18n="btn_bulk_print_all_qr">طباعة جميع بطاقات QR</span>
+            </button>
+            <button class="btn btn-success" onclick="exportToCSV()">
+              <i class="fa-solid fa-file-excel"></i> <span data-i18n="btn_export_excel">تصدير الطلاب إلى Excel (XLSX)</span>
+            </button>
+            <button class="btn btn-warning" onclick="exportBackup()">
+              <i class="fa-solid fa-download"></i> <span data-i18n="btn_export_backup">تحميل نسخة احتياطية مشفرة (JSON)</span>
+            </button>
+            <label class="btn btn-secondary" style="cursor:pointer;">
+              <i class="fa-solid fa-upload"></i> <span data-i18n="btn_import_backup">استرجاع نسخة احتياطية مشفرة</span>
+              <input type="file" id="import-file" accept=".json,.backup,application/json" style="display:none;" onchange="importBackup(event)">
+            </label>
+          </div>
+        </div>
+      </section>
+
+      <!-- 9. الجدول الأسبوعي والقاعات (Weekly Timetable) -->
+      <section id="timetable" class="page-section">
+        <div class="card">
+          <div class="card-header">
+            <h3 style="display:flex;align-items:center;gap:8px;">
+              <i class="fa-solid fa-calendar-week" style="color:var(--primary);"></i>
+              <span data-i18n="timetable_title">الجدول الأسبوعي للحصص والقاعات</span>
+            </h3>
+            <button type="button" class="btn btn-primary" id="btn-add-schedule" onclick="openScheduleModal()">
+              <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_schedule">إضافة حصة للجدول</span>
+            </button>
+          </div>
+          <div id="timetable-grid" class="timetable-grid"></div>
+        </div>
+      </section>
+
+      <!-- 10. الدورات والرحلات (Courses & Trips) -->
+      <section id="events" class="page-section">
+        <div id="events-list-panel">
+          <div class="card">
+            <div class="card-header">
+              <div class="toolbar-filters">
+                <button type="button" class="btn btn-sm btn-primary" id="ev-filter-all" onclick="filterEventsList('all')" data-i18n="filter_all">الكل</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="ev-filter-course" onclick="filterEventsList('course')" data-i18n="ev_type_courses">الدورات</button>
+                <button type="button" class="btn btn-sm btn-secondary" id="ev-filter-trip" onclick="filterEventsList('trip')" data-i18n="ev_type_trips">الرحلات</button>
+              </div>
+              <button type="button" class="btn btn-primary" onclick="openEventModal()">
+                <i class="fa-solid fa-plus"></i> <span data-i18n="btn_add_event">إضافة دورة / رحلة</span>
+              </button>
+            </div>
+            <div id="events-list-grid" class="events-grid"></div>
+          </div>
+        </div>
+
+        <div id="event-detail-panel" style="display:none;">
+          <div class="card">
+            <div class="card-header">
+              <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-secondary btn-sm" onclick="closeEventDetail()">
+                  <i class="fa-solid fa-arrow-right"></i> <span data-i18n="btn_back">رجوع</span>
+                </button>
+                <div>
+                  <h3 id="event-detail-title" style="margin:0;">-</h3>
+                  <span id="event-detail-meta" class="muted-small"></span>
+                </div>
+              </div>
+              <div style="display:flex;gap:8px;flex-wrap:wrap;">
+                <button type="button" class="btn btn-warning btn-sm" onclick="openCertificateModalForEvent()">
+                  <i class="fa-solid fa-award"></i> <span data-i18n="btn_print_certs">طباعة الشهادات</span>
+                </button>
+                <button type="button" class="btn btn-purple btn-sm" onclick="openEventPrintModal()">
+                  <i class="fa-solid fa-print"></i> <span data-i18n="btn_custom_print">طباعة وتخصيص الجدول</span>
+                </button>
+                <button type="button" class="btn btn-success btn-sm" onclick="openEventPrintModal('excel')">
+                  <i class="fa-solid fa-file-excel"></i> <span data-i18n="btn_export_event_excel">تصدير Excel</span>
+                </button>
+              </div>
+            </div>
+
+            <div class="event-detail-kpis">
+              <div class="event-kpi-box">
+                <i class="fa-solid fa-users" style="color:var(--primary);"></i>
+                <div><strong id="ev-kpi-participants">0</strong><span data-i18n="ev_kpi_participants">تلاميذ / مشاركون</span></div>
+              </div>
+              <div class="event-kpi-box">
+                <i class="fa-solid fa-person" style="color:#0284c7;"></i>
+                <div><strong id="ev-kpi-male-sup">0</strong><span data-i18n="ev_kpi_male_sup">مؤطرون (ذكور)</span></div>
+              </div>
+              <div class="event-kpi-box">
+                <i class="fa-solid fa-person-dress" style="color:#db2777;"></i>
+                <div><strong id="ev-kpi-female-sup">0</strong><span data-i18n="ev_kpi_female_sup">مؤطرات (إناث)</span></div>
+              </div>
+              <div class="event-kpi-box">
+                <i class="fa-solid fa-coins" style="color:var(--success);"></i>
+                <div><strong id="ev-kpi-collected">0</strong><span data-i18n="ev_kpi_collected">إجمالي التحصيل</span></div>
+              </div>
+            </div>
+
+            <div class="scanner-mode-tabs" style="grid-template-columns:1fr 1fr;margin-top:14px;">
+              <button type="button" id="ev-subtab-participants" class="scanner-tab active" onclick="switchEventSubTab('participants')">
+                <i class="fa-solid fa-user-graduate"></i> <span data-i18n="ev_tab_participants">قائمة التلاميذ / المشاركين</span>
+              </button>
+              <button type="button" id="ev-subtab-supervisors" class="scanner-tab" onclick="switchEventSubTab('supervisors')">
+                <i class="fa-solid fa-user-shield"></i> <span data-i18n="ev_tab_supervisors">المؤطرون والمؤطرات</span>
+              </button>
+            </div>
+
+            <!-- Participants Tab -->
+            <div id="ev-panel-participants">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openEventParticipantModal()">
+                  <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_participant">تسجيل تلميذ / مشارك</span>
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th data-i18n="ev_th_student">اسم التلميذ</th>
+                      <th data-i18n="ev_th_father">اسم ولقب الأب</th>
+                      <th data-i18n="ev_th_mother">اسم ولقب الأم</th>
+                      <th data-i18n="ev_th_father_phone">رقم هاتف الأب</th>
+                      <th data-i18n="ev_th_price">السعر</th>
+                      <th data-i18n="ev_th_paid">المدفوع</th>
+                      <th data-i18n="th_actions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="event-participants-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+
+            <!-- Supervisors Tab -->
+            <div id="ev-panel-supervisors" style="display:none;">
+              <div style="display:flex;justify-content:flex-end;margin-bottom:10px;">
+                <button type="button" class="btn btn-primary btn-sm" onclick="openEventSupervisorModal()">
+                  <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_supervisor">إضافة مؤطر / مؤطرة</span>
+                </button>
+              </div>
+              <div class="table-wrap">
+                <table>
+                  <thead>
+                    <tr>
+                      <th>#</th>
+                      <th data-i18n="th_full_name">الاسم الكامل</th>
+                      <th data-i18n="ev_th_gender">الصفة</th>
+                      <th data-i18n="th_phone">الهاتف</th>
+                      <th data-i18n="ev_th_role_title">المهمة / التخصص</th>
+                      <th data-i18n="th_actions">الإجراءات</th>
+                    </tr>
+                  </thead>
+                  <tbody id="event-supervisors-tbody"></tbody>
+                </table>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 11. الفريق وسجل التدقيق (Admin Only: Users & Audit Log) -->
+      <section id="admin-team" class="page-section">
+        <div class="card">
+          <div class="scanner-mode-tabs" style="grid-template-columns:1fr 1fr;margin-bottom:18px;">
+            <button type="button" id="tab-admin-users" class="scanner-tab active" onclick="switchAdminTeamTab('users')">
+              <i class="fa-solid fa-users-gear"></i> <span data-i18n="tab_team_users">حسابات الفريق والصلاحيات</span>
+            </button>
+            <button type="button" id="tab-admin-audit" class="scanner-tab" onclick="switchAdminTeamTab('audit')">
+              <i class="fa-solid fa-clock-rotate-left"></i> <span data-i18n="tab_audit_logs">سجل التدقيق والنشاطات</span>
+            </button>
+          </div>
+
+          <div id="team-users-panel">
+            <div class="card-header">
+              <h3 data-i18n="team_users_title">إدارة حسابات الموظفين والأساتذة</h3>
+              <button type="button" class="btn btn-primary" onclick="openUserModal()">
+                <i class="fa-solid fa-user-plus"></i> <span data-i18n="btn_add_user">إضافة حساب</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_full_name">الاسم الكامل</th>
+                    <th data-i18n="lbl_username">اسم المستخدم</th>
+                    <th data-i18n="th_user_role">الدور / الصلاحية</th>
+                    <th data-i18n="th_user_status">الحالة</th>
+                    <th data-i18n="th_actions">الإجراءات</th>
+                  </tr>
+                </thead>
+                <tbody id="team-users-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+
+          <div id="audit-log-panel" style="display:none;">
+            <div class="card-header">
+              <div class="toolbar-filters">
+                <input type="text" id="audit-search-input" class="form-control" style="margin-top:0;max-width:250px;" data-i18n-placeholder="ph_search_audit" placeholder="بحث في سجل النشاطات..." oninput="renderAuditLogs()">
+              </div>
+              <button type="button" class="btn btn-secondary btn-sm" onclick="refreshAuditLogs()">
+                <i class="fa-solid fa-rotate"></i> <span data-i18n="btn_refresh">تحديث</span>
+              </button>
+            </div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_date">التاريخ والوقت</th>
+                    <th data-i18n="th_actor">المستخدم</th>
+                    <th data-i18n="th_action_type">العملية</th>
+                    <th data-i18n="th_details">التفاصيل</th>
+                  </tr>
+                </thead>
+                <tbody id="audit-logs-tbody"></tbody>
+              </table>
+            </div>
+          </div>
+        </div>
+      </section>
+
+    </div>
+  </main>
+
+  <!-- ===================== MODALS ===================== -->
+
+  <!-- 1. Welcome Modal -->
+  <div class="modal no-print" id="modal-welcome">
+    <div class="modal-content">
+      <div class="modal-header"><h3 data-i18n="welcome_title">مرحباً بك! إعداد النظام لأول مرة</h3></div>
+      <form onsubmit="saveInitialOrgName(event)">
+        <div class="form-group">
+          <label data-i18n="welcome_lbl_org">يرجى إدخال اسم الجمعية أو المؤسسة التعليمية:</label>
+          <input type="text" id="welcome-org-name" class="form-control" data-i18n-placeholder="welcome_ph_org" placeholder="مثال: نادي رؤى لدعم والتفوق" required>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" data-i18n="btn_start_using">بدء الاستخدام</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 2. Class Modal -->
+  <div class="modal no-print" id="modal-class">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="class-modal-title" data-i18n="modal_add_class">إضافة فصل جديد</h3>
+        <button type="button" onclick="closeModal('modal-class')">✕</button>
+      </div>
+      <form id="form-class" onsubmit="saveClass(event)">
+        <input type="hidden" id="class-id">
+        <div class="form-group">
+          <label data-i18n="lbl_class_subject_name">اسم الفصل / المادة</label>
+          <input type="text" id="class-name" class="form-control" required data-i18n-placeholder="ph_class_name" placeholder="مثال: رياضيات - السنة الرابعة">
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_class_default_price">السعر الافتراضي للدورة</label>
+            <input type="number" id="class-price" class="form-control" value="0" min="0" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_class_monthly_sessions">عدد حصص الشهر الافتراضي</label>
+            <input type="number" id="class-monthly-sessions" class="form-control" value="4" min="1" max="60" required>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" data-i18n="btn_save_class">حفظ الفصل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 3. Student Modal -->
+  <div class="modal no-print" id="modal-student">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="student-modal-title" data-i18n="modal_add_student">إضافة طالب جديد</h3>
+        <button type="button" onclick="closeModal('modal-student')">✕</button>
+      </div>
+      <form id="form-student" onsubmit="saveStudent(event)">
+        <input type="hidden" id="student-id">
+        <div class="form-group">
+          <label data-i18n="th_full_name">الاسم الكامل</label>
+          <input type="text" id="student-name" class="form-control" required data-i18n-placeholder="ph_student_name" placeholder="أدخل اسم الطالب الثلاثي">
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_select_multi_classes">الفصول / المواد (يمكن اختيار أكثر من فصل)</label>
+          <div class="class-checkbox-list" id="student-classes-list"></div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_parent_name">اسم ولي الأمر</label>
+            <input type="text" id="student-parent" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_phone">رقم الهاتف</label>
+            <input type="text" id="student-phone" class="form-control" dir="ltr">
+            <label class="checkbox-group">
+              <input type="checkbox" id="student-phone-na" onchange="toggleNA('student-phone','student-phone-na')">
+              <span data-i18n="lbl_phone_na">الهاتف غير متوفر حالياً</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_computed_fee">إجمالي الرسوم (محسوب تلقائياً من الفصول)</label>
+          <input type="text" id="student-fee-computed" class="form-control" disabled style="font-weight:700;opacity:0.85;">
+          <label class="checkbox-group">
+            <input type="checkbox" id="student-fee-manual-toggle" onchange="toggleManualFee()">
+            <span data-i18n="lbl_manual_fee_toggle">تعديل المبلغ يدوياً (خصم / تسعيرة خاصة)</span>
+          </label>
+          <input type="number" id="student-fee-manual" class="form-control" min="0" style="display:none;margin-top:8px;" data-i18n-placeholder="ph_manual_fee" placeholder="أدخل المبلغ الإجمالي المعدل">
+          <br>
+          <label class="checkbox-group">
+            <input type="checkbox" id="student-fee-na" onchange="toggleFeeNA()">
+            <span data-i18n="lbl_fee_na">الرسوم غير معلومة حالياً (بيانات تقريبية)</span>
+          </label>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" data-i18n="btn_save_data">حفظ البيانات</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 4. Staff Modal -->
+  <div class="modal no-print" id="modal-staff">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 id="staff-modal-title" data-i18n="modal_add_staff">إضافة موظف</h3>
+        <button type="button" onclick="closeModal('modal-staff')">✕</button>
+      </div>
+      <form id="form-staff" onsubmit="saveStaff(event)">
+        <input type="hidden" id="staff-id">
+        <div class="form-group">
+          <label data-i18n="th_full_name">الاسم الكامل</label>
+          <input type="text" id="staff-name" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="th_role">الوظيفة / التخصص</label>
+            <input type="text" id="staff-role" class="form-control" data-i18n-placeholder="ph_staff_role" placeholder="مثال: أستاذ رياضيات" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_phone">رقم الهاتف</label>
+            <input type="text" id="staff-phone" class="form-control" dir="ltr">
+            <label class="checkbox-group">
+              <input type="checkbox" id="staff-phone-na" onchange="toggleNA('staff-phone','staff-phone-na')">
+              <span data-i18n="lbl_phone_na_short">الهاتف غير متوفر</span>
+            </label>
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_staff_pay_mode">طريقة احتساب الأجر</label>
+          <select id="staff-pay-mode" class="form-select" onchange="toggleStaffPayModeFields()">
+            <option value="fixed" data-i18n="pay_mode_fixed">راتب شهري ثابت</option>
+            <option value="percent" data-i18n="pay_mode_percent">نسبة مئوية من مداخيل الفصل (%)</option>
+            <option value="per_session" data-i18n="pay_mode_session">أجر لكل حصة</option>
+          </select>
+        </div>
+        <div class="form-group" id="staff-salary-group">
+          <label data-i18n="th_monthly_salary">الراتب الشهري</label>
+          <input type="number" id="staff-salary" class="form-control" value="0" min="0">
+          <label class="checkbox-group">
+            <input type="checkbox" id="staff-salary-na" onchange="toggleNA('staff-salary','staff-salary-na')">
+            <span data-i18n="lbl_salary_na">الراتب غير محدد</span>
+          </label>
+        </div>
+        <div class="form-row" id="staff-variable-pay-group" style="display:none;">
+          <div class="form-group">
+            <label data-i18n="lbl_pay_rate">النسبة (%) أو أجر الحصة</label>
+            <input type="number" id="staff-pay-rate" class="form-control" value="0" min="0" step="any">
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_select_class">الفصل المرتبط</label>
+            <select id="staff-assigned-class" class="form-select"></select>
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" data-i18n="btn_save_staff">حفظ الموظف</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 5. Financial Transaction Modal -->
+  <div class="modal no-print" id="modal-transaction">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h3 data-i18n="modal_add_transaction">تسجيل عملية مالية</h3>
+        <button type="button" onclick="closeModal('modal-transaction')">✕</button>
+      </div>
+      <form id="form-transaction" onsubmit="saveTransaction(event)">
+        <div class="form-group">
+          <label data-i18n="lbl_trans_type">نوع العملية</label>
+          <select id="trans-type" class="form-select" onchange="toggleTransStudentSelect()" required>
+            <option value="income" data-i18n="opt_trans_income">قبض رسوم (مدخول)</option>
+            <option value="expense" data-i18n="opt_trans_expense">مصروفات عامة / رواتب</option>
+          </select>
+        </div>
+        <div class="form-group" id="trans-student-group">
+          <label data-i18n="lbl_choose_student">اختر الطالب</label>
+          <select id="trans-student" class="form-select"></select>
+        </div>
+        <div class="form-group" id="trans-class-group">
+          <label data-i18n="lbl_trans_class">الفصل / المادة (اختياري لحساب دقيق لنسبة الأستاذ)</label>
+          <select id="trans-class" class="form-select"></select>
+        </div>
+        <div class="form-group" id="trans-category-group" style="display:none;">
+          <label data-i18n="lbl_trans_category">تصنيف المصروف</label>
+          <select id="trans-category" class="form-select">
+            <option value="general">مصروف عام</option>
+            <option value="payroll">رواتب ومستحقات</option>
+            <option value="rent">كراء / إيجار</option>
+            <option value="utilities">كهرباء / ماء / إنترنت</option>
+            <option value="supplies">تجهيزات وقرطاسية</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_amount">المبلغ</label>
+          <input type="number" id="trans-amount" class="form-control" min="1" step="any" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_notes_desc">ملاحظات / البيان</label>
+          <input type="text" id="trans-notes" class="form-control" data-i18n-placeholder="ph_trans_notes" placeholder="شرح مختصر للعملية">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;margin-top:10px;justify-content:center;" data-i18n="btn_record_trans">تسجيل العملية</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 6. Professional Student QR ID Card Modal -->
+  <div class="modal no-print" id="modal-student-qr">
+    <div class="modal-content" style="max-width:520px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-id-card-clip" style="color:var(--primary);"></i> <span data-i18n="qr_modal_title">بطاقة الطالب الذكية (QR ID)</span></h3>
+        <button type="button" onclick="closeModal('modal-student-qr')">✕</button>
+      </div>
+
+      <!-- Card Color Theme Switcher -->
+      <div class="qr-theme-selector">
+        <button type="button" class="qr-theme-chip" data-qr-theme="royal" onclick="setQRCardTheme('royal')">
+          <span class="swatch swatch-royal"></span> <span data-i18n="theme_royal">كحلي ملكي</span>
+        </button>
+        <button type="button" class="qr-theme-chip" data-qr-theme="emerald" onclick="setQRCardTheme('emerald')">
+          <span class="swatch swatch-emerald"></span> <span data-i18n="theme_emerald">زمردي</span>
+        </button>
+        <button type="button" class="qr-theme-chip" data-qr-theme="violet" onclick="setQRCardTheme('violet')">
+          <span class="swatch swatch-violet"></span> <span data-i18n="theme_violet">بنفسجي عصري</span>
+        </button>
+        <button type="button" class="qr-theme-chip" data-qr-theme="slate" onclick="setQRCardTheme('slate')">
+          <span class="swatch swatch-slate"></span> <span data-i18n="theme_slate">داكن ذهبي</span>
+        </button>
+      </div>
+
+      <!-- Realistic CR80 Student ID Badge -->
+      <div class="pro-id-card-stage">
+        <div id="id-badge-preview" class="pro-id-card theme-royal">
+          <div class="id-card-lanyard-slot"></div>
+          <div class="id-card-header">
+            <div class="id-card-brand-row">
+              <div class="id-card-logo-circle" id="qr-card-logo-slot"><i class="fa-solid fa-graduation-cap"></i></div>
+              <div class="id-card-org-text">
+                <h4 id="qr-org-name">اسم المؤسسة</h4>
+                <span data-i18n="qr_badge_subtitle">بطاقة طالب رسمية • STUDENT ID</span>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-card-body">
+            <div class="id-card-profile-row">
+              <div class="id-card-avatar" id="qr-student-initials">ط</div>
+              <div class="id-card-student-main">
+                <h3 id="qr-student-name">اسم الطالب</h3>
+                <span class="id-card-stu-num" id="qr-student-id-pill">#STU-001</span>
+              </div>
+            </div>
+
+            <div class="id-card-classes-pills" id="qr-student-classes"></div>
+
+            <div class="id-card-qr-frame">
+              <span class="qr-corner tl"></span>
+              <span class="qr-corner tr"></span>
+              <span class="qr-corner bl"></span>
+              <span class="qr-corner br"></span>
+              <div class="qr-container" id="student-qr-display"></div>
+            </div>
+            <div class="id-card-code-text" id="qr-student-code">MASEER-ORG1-STU1</div>
+
+            <div class="id-card-meta-grid">
+              <div class="meta-box">
+                <span class="meta-label" data-i18n="th_parent_name">ولي الأمر</span>
+                <strong id="qr-student-parent">-</strong>
+              </div>
+              <div class="meta-box">
+                <span class="meta-label" data-i18n="th_phone">الهاتف</span>
+                <strong id="qr-student-phone" dir="ltr">-</strong>
+              </div>
+            </div>
+          </div>
+
+          <div class="id-card-footer">
+            <i class="fa-solid fa-qrcode"></i>
+            <span data-i18n="qr_card_scan_hint">امسح الرمز لتسجيل الحضور والاستعلام</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Action Buttons -->
+      <div class="qr-modal-actions">
+        <button type="button" class="btn btn-primary" onclick="printSingleQRCard()">
+          <i class="fa-solid fa-print"></i> <span data-i18n="btn_print_card">طباعة البطاقة</span>
+        </button>
+        <button type="button" class="btn btn-success" onclick="downloadStudentQRCardPNG()">
+          <i class="fa-solid fa-image"></i> <span data-i18n="btn_download_png">تحميل صورة PNG</span>
+        </button>
+        <button type="button" class="btn btn-secondary" onclick="shareStudentQRWhatsApp()">
+          <i class="fa-brands fa-whatsapp" style="color:#16a34a;font-size:16px;"></i> <span data-i18n="btn_send_whatsapp">واتساب</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 7. Smart QR & Barcode Attendance Scanner Modal -->
+  <div class="modal no-print" id="modal-qr-scanner">
+    <div class="modal-content" style="max-width:580px;">
+      <div class="modal-header">
+        <h3 style="color:var(--purple);display:flex;align-items:center;gap:8px;">
+          <i class="fa-solid fa-qrcode"></i> <span data-i18n="scanner_modal_title">منظومة التحضير الذكي بالباركود (QR)</span>
+        </h3>
+        <button type="button" onclick="closeQRScannerModal()">✕</button>
+      </div>
+
+      <!-- Mode Switcher Tabs (3 Modes) -->
+      <div class="scanner-mode-tabs">
+        <button type="button" id="tab-qr-camera" class="scanner-tab active" onclick="switchScannerMode('camera')">
+          <i class="fa-solid fa-camera"></i> <span data-i18n="scanner_tab_camera">مسح بالكاميرا</span>
+        </button>
+        <button type="button" id="tab-qr-hardware" class="scanner-tab" onclick="switchScannerMode('hardware')">
+          <i class="fa-solid fa-barcode"></i> <span data-i18n="scanner_tab_hardware">قارئ USB / يدوي</span>
+        </button>
+        <button type="button" id="tab-qr-bridge" class="scanner-tab" onclick="switchScannerMode('phone_bridge')">
+          <i class="fa-solid fa-mobile-screen-button"></i> <span data-i18n="scanner_tab_bridge">ربط هاتف</span>
+        </button>
+      </div>
+
+      <!-- Session Settings Row -->
+      <div class="scanner-settings-grid">
+        <div class="form-group" style="margin-bottom:0;">
+          <label data-i18n="lbl_select_class">اختر الفصل:</label>
+          <select id="qr-scan-class" class="form-select" onchange="onScannerSettingsChanged()"></select>
+        </div>
+        <div class="form-group" style="margin-bottom:0;">
+          <label data-i18n="lbl_scan_status_as">تسجيل الحالة كـ:</label>
+          <div style="display:flex;gap:8px;margin-top:6px;">
+            <select id="qr-scan-status" class="form-select" style="margin-top:0;" onchange="onScannerSettingsChanged()">
+              <option value="present" data-i18n="status_present">حاضر ✓</option>
+              <option value="late" data-i18n="status_late">متأخر ⏱</option>
+            </select>
+            <button type="button" id="qr-sound-btn" class="icon-btn" onclick="toggleScannerSound()" title="Sound">
+              <i class="fa-solid fa-volume-high" id="qr-sound-icon"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Camera Panel -->
+      <div id="qr-camera-panel">
+        <div class="camera-toolbar">
+          <select id="qr-camera-select" class="form-select" style="margin-top:0;flex:1;" onchange="changeScannerCamera(this.value)"></select>
+          <button type="button" id="qr-torch-btn" class="btn btn-secondary btn-sm" style="display:none;" onclick="toggleCameraTorch()">
+            <i class="fa-solid fa-bolt"></i>
+          </button>
+          <label class="btn btn-secondary btn-sm" style="cursor:pointer;margin:0;">
+            <i class="fa-solid fa-file-image"></i> <span data-i18n="btn_scan_image">صورة</span>
+            <input type="file" id="qr-image-upload-input" accept="image/*" style="display:none;" onchange="scanQRFromImageFile(event)">
+          </label>
+        </div>
+
+        <div class="qr-viewport-box">
+          <div id="qr-reader-container"></div>
+          <div class="qr-laser-frame" id="qr-laser-overlay">
+            <div class="qr-laser-line"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Hardware USB Scanner / Manual Input Panel -->
+      <div id="qr-hardware-panel" style="display:none;">
+        <div class="hardware-scanner-box">
+          <i class="fa-solid fa-barcode"></i>
+          <p data-i18n="hardware_scanner_hint">وجّه قارئ الباركود السلكي/اللاسلكي نحو بطاقة الطالب، أو اكتب الرمز واضغط Enter:</p>
+          <form onsubmit="submitManualQRCode(event)" style="display:flex;gap:8px;width:100%;margin-top:10px;">
+            <input type="text" id="qr-hardware-input" class="form-control" style="margin-top:0;text-align:center;font-family:monospace;font-weight:700;" dir="ltr" placeholder="MASEER-ORG1-STU1" autocomplete="off">
+            <button type="submit" class="btn btn-purple"><i class="fa-solid fa-check"></i> <span data-i18n="btn_confirm">تأكيد</span></button>
+          </form>
+        </div>
+      </div>
+
+      <!-- PC ↔ Phone Wireless Barcode Scanner Bridge Panel -->
+      <div id="qr-bridge-panel" style="display:none;">
+        <div class="pc-bridge-card">
+          <div class="pc-bridge-status" id="pc-pair-status-badge">
+            <span class="live-pulse-dot"></span>
+            <span data-i18n="bridge_waiting_phone">في انتظار اتصال الهاتف...</span>
+          </div>
+          <div class="pc-bridge-grid">
+            <div class="pc-pair-qr-wrap">
+              <div id="pc-pair-qr-box"></div>
+            </div>
+            <div class="pc-pair-info">
+              <span class="muted-small" data-i18n="bridge_code_label">رمز الربط (6 أرقام):</span>
+              <div class="pair-code-display" id="pc-pair-code-display" dir="ltr">------</div>
+              <p class="muted-small" style="line-height:1.6;" data-i18n="bridge_pc_hint">افتح المنصة على هاتفك واختر «قارئ باركود لاسلكي»، ثم امسح رمز الربط هذا أو أدخل الرقم المكوّن من 6 أرقام.</p>
+              <button type="button" id="btn-new-pair-code" class="btn btn-secondary btn-sm" style="margin-top:8px;" onclick="createPCPairingSession()">
+                <i class="fa-solid fa-rotate"></i> <span data-i18n="btn_new_pair_code">رمز ربط جديد</span>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Instant Result Box -->
+      <div id="qr-scan-result-box" style="margin-top:14px;display:none;"></div>
+
+      <!-- Live Session History Log -->
+      <div class="qr-session-log-wrap">
+        <div class="qr-session-log-header">
+          <span data-i18n="scanner_session_log">سجل الممسوحين في هذه الجلسة</span>
+          <span class="badge badge-purple" id="qr-session-counter">0</span>
+        </div>
+        <div id="qr-session-log-list" class="qr-session-log-list"></div>
+      </div>
+
+      <button type="button" class="btn btn-secondary" style="width:100%;margin-top:14px;justify-content:center;" onclick="closeQRScannerModal()" data-i18n="btn_close_scanner">إغلاق الماسح</button>
+    </div>
+  </div>
+
+  <!-- 8. Parent Portal Lookup Modal (Works Inside Dashboard & Publicly on Login Screen + Live Camera Scan) -->
+  <div class="modal no-print" id="modal-parent-portal">
+    <div class="modal-content" style="max-width:580px;">
+      <div class="modal-header">
+        <h3 style="color:var(--primary);display:flex;align-items:center;gap:8px;">
+          <i class="fa-solid fa-users"></i> <span data-i18n="parent_portal_title">بوابة أولياء الأمور (استعلام)</span>
+        </h3>
+        <button type="button" onclick="closeParentPortalModal()">✕</button>
+      </div>
+
+      <!-- Primary Camera QR Scan Bar -->
+      <div class="parent-scan-actions">
+        <button type="button" class="btn btn-purple" id="btn-parent-qr-camera" style="flex:1;justify-content:center;" onclick="toggleParentPortalCamera()">
+          <i class="fa-solid fa-camera"></i> <span data-i18n="btn_parent_scan_card">تصوير بطاقة الطالب / QR</span>
+        </button>
+        <label class="btn btn-secondary" style="cursor:pointer;margin:0;justify-content:center;">
+          <i class="fa-solid fa-file-image"></i> <span data-i18n="btn_scan_image">صورة</span>
+          <input type="file" id="parent-qr-image-input" accept="image/*" style="display:none;" onchange="scanParentQRFromImage(event)">
+        </label>
+      </div>
+
+      <!-- Inline Camera Viewport -->
+      <div id="parent-qr-camera-wrap" class="parent-qr-camera-wrap" style="display:none;">
+        <div class="qr-viewport-box">
+          <div id="parent-qr-reader"></div>
+          <div class="qr-laser-frame" id="parent-qr-laser">
+            <div class="qr-laser-line"></div>
+          </div>
+        </div>
+        <button type="button" class="btn btn-danger btn-sm" style="width:100%;margin-top:8px;justify-content:center;" onclick="stopParentPortalCamera()">
+          <i class="fa-solid fa-stop"></i> <span data-i18n="btn_stop_camera">إيقاف الكاميرا</span>
+        </button>
+      </div>
+
+      <div class="login-divider" style="margin:12px 0;"><span data-i18n="or_label">أو</span></div>
+
+      <div class="form-group" id="parent-org-username-group" style="display:none;">
+        <label data-i18n="lbl_parent_org_code">معرّف المؤسسة (اختياري إذا أدخلت رمز QR الكامل):</label>
+        <input type="text" id="parent-org-username" class="form-control" dir="ltr" data-i18n-placeholder="ph_parent_org_code" placeholder="مثال: roaa_club">
+      </div>
+
+      <div class="form-group">
+        <label data-i18n="lbl_parent_lookup">أدخل رمز بطاقة QR أو رقم الهاتف أو اسم الطالب:</label>
+        <div style="display:flex;gap:8px;">
+          <input type="text" id="parent-lookup-input" class="form-control" style="margin-top:0;" data-i18n-placeholder="ph_parent_lookup" placeholder="مثال: MASEER-ORG1-STU1 أو 0555123456" onkeydown="if(event.key==='Enter'){event.preventDefault();executeParentLookup();}">
+          <button type="button" class="btn btn-primary" id="parent-lookup-btn" onclick="executeParentLookup()">
+            <i class="fa-solid fa-magnifying-glass"></i> <span data-i18n="btn_search">بحث</span>
+          </button>
+        </div>
+      </div>
+      <div class="form-group" id="parent-phone4-group" style="display:none;">
+        <label data-i18n="lbl_parent_phone4">آخر 4 أرقام من هاتف ولي الأمر (للبطاقات القديمة):</label>
+        <input type="text" id="parent-phone4-input" class="form-control" dir="ltr" maxlength="4" inputmode="numeric" placeholder="1234">
+      </div>
+      <div id="parent-portal-results" style="display:none;"></div>
+    </div>
+  </div>
+
+  <!-- 9. Pay Archived Debt Modal -->
+  <div class="modal no-print" id="modal-debt-pay">
+    <div class="modal-content" style="max-width:440px;">
+      <div class="modal-header">
+        <h3 data-i18n="modal_collect_debt_title">تحصيل دين من الأرشيف</h3>
+        <button type="button" onclick="closeModal('modal-debt-pay')">✕</button>
+      </div>
+      <form id="form-debt-pay" onsubmit="submitArchivedDebtPayment(event)">
+        <input type="hidden" id="debt-pay-id">
+        <p id="debt-pay-student-label" style="font-weight:700;margin-bottom:14px;color:var(--primary);"></p>
+        <div class="form-group">
+          <label data-i18n="th_amount">المبلغ</label>
+          <input type="number" id="debt-pay-amount" class="form-control" min="1" step="any" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_notes">ملاحظات</label>
+          <input type="text" id="debt-pay-notes" class="form-control" data-i18n-placeholder="ph_trans_notes" placeholder="شرح مختصر للعملية">
+        </div>
+        <button type="submit" class="btn btn-success" style="width:100%;justify-content:center;" data-i18n="btn_confirm_payment">تأكيد التحصيل</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 10. Styled Confirmation Modal -->
+  <div class="modal no-print" id="modal-confirm">
+    <div class="modal-content" style="max-width:420px;text-align:center;">
+      <div class="confirm-icon-circle" id="confirm-modal-icon">
+        <i class="fa-solid fa-circle-question"></i>
+      </div>
+      <h3 id="confirm-modal-title" style="margin-bottom:8px;font-size:17px;">تأكيد الإجراء</h3>
+      <p id="confirm-modal-message" style="color:var(--text-muted);font-size:13.5px;margin-bottom:20px;line-height:1.6;"></p>
+      <div style="display:flex;gap:10px;">
+        <button type="button" id="confirm-modal-ok" class="btn btn-primary" style="flex:1;justify-content:center;" data-i18n="btn_confirm">تأكيد</button>
+        <button type="button" id="confirm-modal-cancel" class="btn btn-secondary" style="flex:1;justify-content:center;" data-i18n="btn_cancel">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 11. Full-Screen Handheld Phone Wireless Barcode Scanner Overlay -->
+  <div id="phone-scanner-overlay" class="phone-scanner-overlay no-print" style="display:none;">
+    <div class="phone-scanner-topbar">
+      <div style="display:flex;align-items:center;gap:10px;min-width:0;">
+        <i class="fa-solid fa-barcode" style="color:#a78bfa;font-size:20px;"></i>
+        <div style="min-width:0;">
+          <h3 data-i18n="phone_scanner_title">قارئ باركود لاسلكي</h3>
+          <span id="phone-pair-badge" class="phone-pair-badge" data-i18n="phone_not_paired">غير مرتبط بالكمبيوتر</span>
+        </div>
+      </div>
+      <div style="display:flex;align-items:center;gap:8px;">
+        <button type="button" class="icon-btn phone-ctrl-btn" onclick="toggleScannerSound()" title="Sound">
+          <i class="fa-solid fa-volume-high" id="phone-sound-icon"></i>
+        </button>
+        <button type="button" class="icon-btn phone-ctrl-btn" id="phone-torch-btn" style="display:none;" onclick="togglePhoneScannerTorch()" title="Flash">
+          <i class="fa-solid fa-bolt"></i>
+        </button>
+        <button type="button" class="icon-btn phone-ctrl-btn close-btn" onclick="closePhoneScannerMode()" title="Close">
+          <i class="fa-solid fa-xmark"></i>
+        </button>
+      </div>
+    </div>
+
+    <div class="phone-scanner-body">
+      <!-- Pairing Connection Card -->
+      <div class="phone-connect-card" id="phone-pair-connect-panel">
+        <button type="button" class="btn btn-success" id="btn-phone-autoconnect" style="display:none;width:100%;justify-content:center;margin-bottom:8px;" onclick="autoConnectPhoneToPC()">
+          <i class="fa-solid fa-wand-magic-sparkles"></i> <span data-i18n="btn_phone_autoconnect">ربط تلقائي بالكمبيوتر المفتوح</span>
+        </button>
+        <div style="display:flex;gap:8px;align-items:center;">
+          <input type="text" id="phone-pair-code-input" class="form-control phone-code-input" dir="ltr" maxlength="6" inputmode="numeric" placeholder="000000">
+          <button type="button" id="btn-phone-pair-submit" class="btn btn-purple" onclick="connectPhoneWithCode()">
+            <i class="fa-solid fa-link"></i> <span data-i18n="btn_connect">ربط</span>
+          </button>
+        </div>
+        <p class="phone-hint-text" data-i18n="phone_pair_scan_qr_hint">أو وجّه كاميرا الهاتف مباشرة نحو رمز الربط المعروض على شاشة الكمبيوتر.</p>
+      </div>
+
+      <!-- Camera Selector -->
+      <div style="display:flex;gap:8px;align-items:center;">
+        <select id="phone-camera-select" class="form-select phone-cam-select" style="margin-top:0;flex:1;" onchange="changePhoneScannerCamera(this.value)"></select>
+        <span class="badge badge-purple" style="font-size:13px;padding:7px 12px;">
+          <i class="fa-solid fa-check-double"></i> <span id="phone-scan-count">0</span>
+        </span>
+      </div>
+
+      <!-- Live Full-Width Rear Camera Viewport -->
+      <div class="phone-camera-stage">
+        <div id="phone-scanner-reader"></div>
+        <div class="qr-laser-frame phone-laser-frame" id="phone-laser-overlay">
+          <div class="qr-laser-line"></div>
+        </div>
+      </div>
+
+      <!-- Instant Feedback Banner -->
+      <div id="phone-scan-feedback" class="phone-scan-feedback" style="display:none;"></div>
+
+      <!-- Manual fallback input -->
+      <form onsubmit="submitPhoneManualCode(event)" style="display:flex;gap:8px;">
+        <input type="text" id="phone-manual-code-input" class="form-control phone-cam-select" style="margin-top:0;" dir="ltr" data-i18n-placeholder="ph_manual_qr_code" placeholder="MASEER-ORG1-STU1">
+        <button type="submit" class="btn btn-primary btn-sm"><i class="fa-solid fa-paper-plane"></i></button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 12. Start New Month (Carry-Over Sessions) Modal -->
+  <div class="modal no-print" id="modal-new-month">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-calendar-plus" style="color:var(--warning);"></i> <span data-i18n="modal_new_month_title">بداية شهر جديد (مع ترحيل الحصص)</span></h3>
+        <button type="button" onclick="closeModal('modal-new-month')">✕</button>
+      </div>
+      <div class="info-callout-box" style="margin-bottom:14px;">
+        <i class="fa-solid fa-circle-info"></i>
+        <span data-i18n="new_month_carry_note">سيتم إضافة عدد حصص الشهر لكل فصل فوق الرصيد المتبقي الحالي للطلاب دون مسح أي حصص غير مستهلكة.</span>
+      </div>
+      <form onsubmit="submitNewMonth(event)">
+        <div class="form-group">
+          <label data-i18n="lbl_new_month_label">تسمية الشهر</label>
+          <input type="month" id="new-month-label" class="form-control" required>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_new_month_scope">النطاق</label>
+          <select id="new-month-class" class="form-select"></select>
+        </div>
+        <button type="submit" id="btn-submit-new-month" class="btn btn-warning" style="width:100%;justify-content:center;" data-i18n="btn_confirm_new_month">بدء الشهر الجديد وترحيل الحصص</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 13. Student Grades & Teacher Remarks Modal -->
+  <div class="modal no-print" id="modal-student-grades">
+    <div class="modal-content" style="max-width:560px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-star" style="color:#f59e0b;"></i> <span id="grades-modal-title">تقييمات الطالب</span></h3>
+        <button type="button" onclick="closeModal('modal-student-grades')">✕</button>
+      </div>
+      <form id="form-student-grade" onsubmit="saveStudentGrade(event)" style="background:var(--card-subtle);padding:14px;border-radius:12px;margin-bottom:16px;border:1px solid var(--border-color);">
+        <input type="hidden" id="grade-student-id">
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label data-i18n="lbl_select_class">اختر الفصل:</label>
+            <select id="grade-class-id" class="form-select"></select>
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label data-i18n="lbl_grade_score">النقطة / التقييم</label>
+            <input type="text" id="grade-score" class="form-control" required placeholder="17/20">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group" style="margin-bottom:10px;">
+            <label data-i18n="lbl_grade_title">عنوان التقييم</label>
+            <input type="text" id="grade-title" class="form-control" required data-i18n-placeholder="ph_grade_title" placeholder="مثال: فرض الرياضيات 1">
+          </div>
+          <div class="form-group" style="margin-bottom:10px;">
+            <label data-i18n="lbl_grade_teacher">اسم الأستاذ</label>
+            <input type="text" id="grade-teacher" class="form-control">
+          </div>
+        </div>
+        <div class="form-group" style="margin-bottom:10px;">
+          <label data-i18n="lbl_grade_note">ملاحظة الأستاذ (تظهر لولي الأمر)</label>
+          <input type="text" id="grade-note" class="form-control" data-i18n-placeholder="ph_grade_note" placeholder="أداء ممتاز ومشاركة فعّالة">
+        </div>
+        <button type="submit" class="btn btn-primary btn-sm" style="width:100%;justify-content:center;" data-i18n="btn_add_grade">حفظ التقييم</button>
+      </form>
+      <div id="student-grades-list" style="max-height:280px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- 14. Plan Upgrade Request Modal (Sends to Developer Telegram) -->
+  <div class="modal no-print" id="modal-plan-upgrade">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-rocket" style="color:var(--purple);"></i> <span data-i18n="modal_upgrade_title">طلب ترقية الباقة</span></h3>
+        <button type="button" onclick="closeModal('modal-plan-upgrade')">✕</button>
+      </div>
+      <form onsubmit="submitPlanUpgradeRequest(event)">
+        <div class="form-group">
+          <label data-i18n="lbl_target_package">اختر الباقة المطلوبة</label>
+          <select id="upgrade-target-package" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_contact_phone">رقم هاتف للتواصل مع المطور</label>
+          <input type="text" id="upgrade-contact-phone" class="form-control" dir="ltr" placeholder="0555123456">
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_notes">ملاحظات</label>
+          <textarea id="upgrade-note" class="form-control" rows="2"></textarea>
+        </div>
+        <button type="submit" id="btn-submit-upgrade" class="btn btn-purple" style="width:100%;justify-content:center;" data-i18n="btn_send_upgrade_req">إرسال الطلب للمطور</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 15. One-Click Absent Students Notification Modal -->
+  <div class="modal no-print" id="modal-absent-notify">
+    <div class="modal-content" style="max-width:560px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bell" style="color:var(--warning);"></i> <span data-i18n="modal_absent_title">إشعار أولياء أمور الغائبين</span></h3>
+        <button type="button" onclick="closeModal('modal-absent-notify')">✕</button>
+      </div>
+      <p id="absent-notify-summary" class="muted-small" style="margin-bottom:12px;"></p>
+      <div id="absent-notify-list" style="max-height:300px;overflow-y:auto;margin-bottom:14px;"></div>
+      <button type="button" id="btn-send-absences-tg" class="btn btn-primary" style="width:100%;justify-content:center;" onclick="sendAbsencesToTelegram()">
+        <i class="fa-brands fa-telegram"></i> <span data-i18n="btn_send_absences_telegram">إرسال ملخص الغياب إلى تيليجرام الإدارة</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 16. Weekly Timetable Slot Modal -->
+  <div class="modal no-print" id="modal-schedule">
+    <div class="modal-content" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="schedule-modal-title" data-i18n="modal_add_schedule">إضافة حصة للجدول الأسبوعي</h3>
+        <button type="button" onclick="closeModal('modal-schedule')">✕</button>
+      </div>
+      <form onsubmit="saveSchedule(event)">
+        <input type="hidden" id="schedule-id">
+        <div class="form-group">
+          <label data-i18n="lbl_select_class">اختر الفصل:</label>
+          <select id="schedule-class-id" class="form-select" required></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_day_of_week">اليوم</label>
+          <select id="schedule-day" class="form-select" required></select>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_start_time">من الساعة</label>
+            <input type="time" id="schedule-start" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_end_time">إلى الساعة</label>
+            <input type="time" id="schedule-end" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_grade_teacher">اسم الأستاذ</label>
+            <input type="text" id="schedule-teacher" class="form-control" data-i18n-placeholder="ph_teacher_optional" placeholder="اختياري">
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_room_name">اسم القاعة</label>
+            <input type="text" id="schedule-room" class="form-control" data-i18n-placeholder="ph_room_example" placeholder="مثال: قاعة 1">
+          </div>
+        </div>
+        <div id="schedule-conflict-box" class="login-error-box" style="display:none;margin-bottom:10px;"></div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_save">حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 17. Course / Trip Event Modal -->
+  <div class="modal no-print" id="modal-event">
+    <div class="modal-content" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="event-modal-title" data-i18n="modal_add_event">إضافة دورة أو رحلة</h3>
+        <button type="button" onclick="closeModal('modal-event')">✕</button>
+      </div>
+      <form onsubmit="saveEvent(event)">
+        <input type="hidden" id="event-id">
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="th_type">النوع</label>
+            <select id="event-type" class="form-select">
+              <option value="trip" data-i18n="ev_type_trip">رحلة</option>
+              <option value="course" data-i18n="ev_type_course">دورة تدريبية</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_date">التاريخ</label>
+            <input type="date" id="event-date" class="form-control">
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_event_title">العنوان (مثال: رحلة لمدينة الألعاب / دورة رياضيات)</label>
+          <input type="text" id="event-title" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_event_price">السعر الافتراضي</label>
+            <input type="number" id="event-default-price" class="form-control" min="0" value="0">
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_event_seats">الحد الأقصى للمقاعد</label>
+            <input type="number" id="event-max-seats" class="form-control" min="1" data-i18n-placeholder="ph_teacher_optional" placeholder="اختياري">
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_notes">ملاحظات</label>
+          <textarea id="event-notes" class="form-control" rows="2"></textarea>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_save">حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 18. Event Participant Modal -->
+  <div class="modal no-print" id="modal-event-participant">
+    <div class="modal-content" style="max-width:520px;">
+      <div class="modal-header">
+        <h3 id="ev-part-modal-title" data-i18n="modal_add_participant">تسجيل تلميذ / مشارك</h3>
+        <button type="button" onclick="closeModal('modal-event-participant')">✕</button>
+      </div>
+      <form onsubmit="saveEventParticipant(event)">
+        <input type="hidden" id="ev-part-id">
+        <div class="form-group">
+          <label data-i18n="lbl_prefill_student">تعبئة سريعة من طلاب المؤسسة (اختياري)</label>
+          <select id="ev-part-prefill" class="form-select" onchange="prefillParticipantFromStudent()"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="ev_th_student">اسم التلميذ</label>
+          <input type="text" id="ev-part-student-name" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="ev_th_father">اسم ولقب الأب</label>
+            <input type="text" id="ev-part-father-name" class="form-control" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="ev_th_mother">اسم ولقب الأم</label>
+            <input type="text" id="ev-part-mother-name" class="form-control" required>
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="ev_th_father_phone">رقم هاتف الأب</label>
+            <input type="text" id="ev-part-father-phone" class="form-control" dir="ltr">
+          </div>
+          <div class="form-group">
+            <label data-i18n="ev_th_price">السعر</label>
+            <input type="number" id="ev-part-price" class="form-control" min="0" step="any" value="0">
+          </div>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="ev_th_paid">المدفوع</label>
+            <input type="number" id="ev-part-paid" class="form-control" min="0" step="any" value="0">
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_notes">ملاحظات</label>
+            <input type="text" id="ev-part-notes" class="form-control">
+          </div>
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_save">حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 19. Event Supervisor Modal (Male / Female) -->
+  <div class="modal no-print" id="modal-event-supervisor">
+    <div class="modal-content" style="max-width:460px;">
+      <div class="modal-header">
+        <h3 id="ev-sup-modal-title" data-i18n="modal_add_supervisor">إضافة مؤطر / مؤطرة</h3>
+        <button type="button" onclick="closeModal('modal-event-supervisor')">✕</button>
+      </div>
+      <form onsubmit="saveEventSupervisor(event)">
+        <input type="hidden" id="ev-sup-id">
+        <div class="form-group">
+          <label data-i18n="lbl_prefill_staff">تعبئة سريعة من الموظفين (اختياري)</label>
+          <select id="ev-sup-prefill" class="form-select" onchange="prefillSupervisorFromStaff()"></select>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_full_name">الاسم واللقب</label>
+          <input type="text" id="ev-sup-name" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="ev_th_gender">الصفة</label>
+            <select id="ev-sup-gender" class="form-select">
+              <option value="male" data-i18n="gender_male_sup">مؤطر (ذكر)</option>
+              <option value="female" data-i18n="gender_female_sup">مؤطرة (أنثى)</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label data-i18n="th_phone">رقم الهاتف</label>
+            <input type="text" id="ev-sup-phone" class="form-control" dir="ltr">
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="ev_th_role_title">المهمة / التخصص</label>
+          <input type="text" id="ev-sup-role" class="form-control" data-i18n-placeholder="ph_sup_role" placeholder="مثال: مسؤول الحافلة / مرافقة الفوج">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_save">حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 20. Customizable Event Print & Excel Columns Modal -->
+  <div class="modal no-print" id="modal-event-print-config">
+    <div class="modal-content" style="max-width:520px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-sliders" style="color:var(--purple);"></i> <span data-i18n="modal_print_config_title">تخصيص الأعمدة قبل الطباعة / التصدير</span></h3>
+        <button type="button" onclick="closeModal('modal-event-print-config')">✕</button>
+      </div>
+      <p class="muted-small" style="margin-bottom:12px;" data-i18n="print_config_desc">حدد الأعمدة التي ترغب في إظهارها أو إزالتها من الجدول المطبوع:</p>
+      <div class="print-cols-grid">
+        <label class="checkbox-group"><input type="checkbox" id="pcol-index" checked> <span>#</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-student" checked> <span data-i18n="ev_th_student">اسم التلميذ</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-father" checked> <span data-i18n="ev_th_father">اسم ولقب الأب</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-mother" checked> <span data-i18n="ev_th_mother">اسم ولقب الأم</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-phone" checked> <span data-i18n="ev_th_father_phone">رقم هاتف الأب</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-price" checked> <span data-i18n="ev_th_price">السعر</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-paid"> <span data-i18n="ev_th_paid">المدفوع / المتبقي</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-notes"> <span data-i18n="th_notes">ملاحظات</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-sig" checked> <span data-i18n="pcol_signature">خانة توقيع / حضور</span></label>
+      </div>
+      <hr style="margin:14px 0;border:none;border-top:1px solid var(--border-color);">
+      <label class="checkbox-group" style="font-weight:800;margin-bottom:8px;">
+        <input type="checkbox" id="pcol-include-sups" checked>
+        <span data-i18n="pcol_include_supervisors">تضمين جدول المؤطرين والمؤطرات</span>
+      </label>
+      <div class="print-cols-grid">
+        <label class="checkbox-group"><input type="checkbox" id="pcol-sup-phone" checked> <span data-i18n="th_phone">الهاتف</span></label>
+        <label class="checkbox-group"><input type="checkbox" id="pcol-sup-role" checked> <span data-i18n="ev_th_role_title">المهمة / التخصص</span></label>
+      </div>
+      <div style="display:flex;gap:10px;margin-top:18px;">
+        <button type="button" class="btn btn-purple" style="flex:1;justify-content:center;" onclick="executeCustomEventPrint()">
+          <i class="fa-solid fa-print"></i> <span data-i18n="btn_print_now">طباعة الآن</span>
+        </button>
+        <button type="button" class="btn btn-success" style="flex:1;justify-content:center;" onclick="executeCustomEventExcel()">
+          <i class="fa-solid fa-file-excel"></i> <span data-i18n="btn_export_event_excel">تصدير Excel</span>
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- 21. Team User (RBAC) Modal -->
+  <div class="modal no-print" id="modal-user">
+    <div class="modal-content" style="max-width:480px;">
+      <div class="modal-header">
+        <h3 id="user-modal-title" data-i18n="modal_add_user">إضافة حساب مستخدم</h3>
+        <button type="button" onclick="closeModal('modal-user')">✕</button>
+      </div>
+      <form onsubmit="saveTeamUser(event)">
+        <input type="hidden" id="user-edit-id">
+        <div class="form-group">
+          <label data-i18n="th_full_name">الاسم الكامل</label>
+          <input type="text" id="user-fullname" class="form-control" required>
+        </div>
+        <div class="form-row">
+          <div class="form-group">
+            <label data-i18n="lbl_username">اسم المستخدم</label>
+            <input type="text" id="user-username" class="form-control" dir="ltr" required>
+          </div>
+          <div class="form-group">
+            <label data-i18n="lbl_password">كلمة المرور</label>
+            <input type="password" id="user-password" class="form-control" dir="ltr" data-i18n-placeholder="ph_user_pwd" placeholder="اتركه فارغاً للإبقاء عند التعديل">
+          </div>
+        </div>
+        <div class="form-group">
+          <label data-i18n="th_user_role">الدور / الصلاحية</label>
+          <select id="user-role" class="form-select" onchange="toggleUserClassesChecklist()">
+            <option value="secretary" data-i18n="role_secretary">سكرتير / استقبال (تحضير ودفعات)</option>
+            <option value="teacher" data-i18n="role_teacher">أستاذ (حضور وتقييمات فصوله)</option>
+          </select>
+        </div>
+        <div class="form-group" id="user-assigned-classes-group" style="display:none;">
+          <label data-i18n="lbl_assigned_classes">الفصول المسندة للأستاذ</label>
+          <div class="class-checkbox-list" id="user-classes-checklist"></div>
+        </div>
+        <label class="checkbox-group" style="margin-bottom:14px;">
+          <input type="checkbox" id="user-is-active" checked>
+          <span data-i18n="lbl_user_active">حساب مفعّل</span>
+        </label>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_save">حفظ</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- 22. Quick Renewals & Pay Modal -->
+  <div class="modal no-print" id="modal-quick-renewals">
+    <div class="modal-content" style="max-width:600px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-bolt" style="color:var(--danger);"></i> <span data-i18n="modal_quick_renewals_title">التجديدات والمستحقات السريعة</span></h3>
+        <button type="button" onclick="closeModal('modal-quick-renewals')">✕</button>
+      </div>
+      <p class="muted-small" style="margin-bottom:12px;" data-i18n="quick_renewals_desc">الطلاب الذين انتهى اشتراكهم أو بقيت لهم حصة واحدة — قبض الدفعة وتجديد الحصص بضغطة واحدة:</p>
+      <div id="quick-renewals-list" style="max-height:380px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- 23. Online Registration Requests Modal -->
+  <div class="modal no-print" id="modal-registrations">
+    <div class="modal-content" style="max-width:580px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-inbox" style="color:var(--primary);"></i> <span data-i18n="modal_registrations_title">طلبات التسجيل الأونلاين الجديدة</span></h3>
+        <button type="button" onclick="closeModal('modal-registrations')">✕</button>
+      </div>
+      <div id="registrations-list" style="max-height:380px;overflow-y:auto;"></div>
+    </div>
+  </div>
+
+  <!-- 24. Bulk Excel Student Import Modal -->
+  <div class="modal no-print" id="modal-bulk-import">
+    <div class="modal-content" style="max-width:520px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-file-import" style="color:var(--success);"></i> <span data-i18n="modal_bulk_import_title">استيراد الطلاب من Excel (XLSX)</span></h3>
+        <button type="button" onclick="closeModal('modal-bulk-import')">✕</button>
+      </div>
+      <p class="muted-small" style="margin-bottom:12px;" data-i18n="bulk_import_desc">حمّل النموذج الجاهز ثم املأه بأسماء الطلاب وارفعه ليتم تسجيلهم وتوليد بطاقات QR لكل واحد تلقائياً.</p>
+      <div style="display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px;">
+        <button type="button" class="btn btn-secondary btn-sm" onclick="downloadImportTemplate()">
+          <i class="fa-solid fa-download"></i> <span data-i18n="btn_download_template">تحميل نموذج Excel</span>
+        </button>
+        <label class="btn btn-primary btn-sm" style="cursor:pointer;margin:0;">
+          <i class="fa-solid fa-upload"></i> <span data-i18n="btn_choose_excel">اختيار ملف Excel</span>
+          <input type="file" id="bulk-import-file" accept=".xlsx" style="display:none;" onchange="previewBulkImportFile(event)">
+        </label>
+      </div>
+      <div id="bulk-import-preview" style="display:none;max-height:220px;overflow-y:auto;margin-bottom:14px;"></div>
+      <button type="button" id="btn-confirm-bulk-import" class="btn btn-success" style="width:100%;justify-content:center;display:none;" onclick="executeBulkStudentImport()">
+        <i class="fa-solid fa-check"></i> <span data-i18n="btn_confirm_import">تأكيد الاستيراد</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- 25. Certificates Generator Modal -->
+  <div class="modal no-print" id="modal-certificate">
+    <div class="modal-content" style="max-width:480px;">
+      <div class="modal-header">
+        <h3><i class="fa-solid fa-award" style="color:#f59e0b;"></i> <span data-i18n="modal_cert_title">توليد وطباعة الشهادات</span></h3>
+        <button type="button" onclick="closeModal('modal-certificate')">✕</button>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lbl_cert_heading">عنوان الشهادة</label>
+        <input type="text" id="cert-heading-input" class="form-control" value="شهادة مشاركة وتفوّق">
+      </div>
+      <div class="form-group">
+        <label data-i18n="lbl_cert_subtitle">مناسبة / اسم الدورة</label>
+        <input type="text" id="cert-subtitle-input" class="form-control">
+      </div>
+      <div class="form-row">
+        <div class="form-group">
+          <label data-i18n="th_date">التاريخ</label>
+          <input type="date" id="cert-date-input" class="form-control">
+        </div>
+        <div class="form-group">
+          <label data-i18n="lbl_cert_director">توقيع المدير / الأستاذ</label>
+          <input type="text" id="cert-director-input" class="form-control">
+        </div>
+      </div>
+      <div class="form-group">
+        <label data-i18n="lbl_cert_theme">التصميم</label>
+        <select id="cert-theme-select" class="form-select">
+          <option value="gold" data-i18n="cert_theme_gold">ذهبي ملكي</option>
+          <option value="royal" data-i18n="cert_theme_royal">أزرق أكاديمي</option>
+          <option value="emerald" data-i18n="cert_theme_emerald">زمردي أنيق</option>
+        </select>
+      </div>
+      <button type="button" class="btn btn-warning" style="width:100%;justify-content:center;" onclick="printCertificatesNow()">
+        <i class="fa-solid fa-print"></i> <span data-i18n="btn_print_now">طباعة الآن</span>
+      </button>
+    </div>
+  </div>
+
+  <!-- D. Dedicated Printable Certificates Area -->
+  <div id="print-certificate-area"></div>
+
+  <!-- ================= DEDICATED PRINT AREAS (OUTSIDE MODALS) ================= -->
+
+  <!-- A. Official Payment Receipt Print Area -->
+  <div id="print-receipt-area">
+    <div class="print-receipt-box">
+      <img id="receipt-org-logo" class="receipt-org-logo" style="display:none;" alt="Logo">
+      <h2 id="receipt-org-title" style="font-size:22px;font-weight:900;color:#0f172a;">اسم الجمعية / المؤسسة</h2>
+      <p style="font-size:13px;margin-bottom:18px;color:#475569;" data-i18n="receipt_subtitle">وصل استلام رسوم دراسية رسمي | Maseer SaaS</p>
+      <hr style="border-top:1px solid #cbd5e1;">
+      <div class="receipt-details-list">
+        <p><strong data-i18n="receipt_lbl_no">رقم الوصل:</strong> <span id="receipt-id"></span></p>
+        <p><strong data-i18n="receipt_lbl_date">التاريخ:</strong> <span id="receipt-date"></span></p>
+        <p><strong data-i18n="receipt_lbl_student">اسم الطالب:</strong> <span id="receipt-student" style="font-size:16px;font-weight:bold;"></span></p>
+        <p><strong data-i18n="receipt_lbl_amount">المبلغ المدفوع:</strong> <span id="receipt-amount" style="font-size:20px;font-weight:900;color:#0f172a;"></span></p>
+        <p><strong data-i18n="receipt_lbl_notes">البيان / ملاحظات:</strong> <span id="receipt-notes"></span></p>
+      </div>
+      <hr style="border-top:1px solid #cbd5e1;">
+      <div id="receipt-terms" class="receipt-terms-box"></div>
+      <div id="receipt-verify-qr" class="receipt-verify-qr"></div>
+      <div class="receipt-signatures">
+        <p data-i18n="receipt_sig_parent">توقيع الولي / الطالب</p>
+        <p data-i18n="receipt_sig_admin">توقيع وختم الإدارة</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- B. Dedicated QR ID Cards Print Area (Single Card OR Bulk 8-up A4 Grid) -->
+  <div id="print-qr-cards-area"></div>
+
+  <!-- C. Dedicated Course / Trip Event Table Print Area -->
+  <div id="print-event-area"></div>
+
+  <!-- Command Palette Modal (Ctrl+K) -->
+  <div class="modal no-print" id="modal-cmd-palette">
+    <div class="modal-content cmd-palette-box">
+      <div class="cmd-input-wrap">
+        <i class="fa-solid fa-magnifying-glass"></i>
+        <input type="text" id="cmd-palette-input" data-i18n-placeholder="ph_cmd_search" placeholder="ابحث عن طالب، فصل، أو قسم... (Esc للإغلاق)" oninput="renderCommandPaletteResults()">
+        <button type="button" onclick="closeModal('modal-cmd-palette')">✕</button>
+      </div>
+      <div id="cmd-palette-results" class="cmd-palette-results"></div>
+    </div>
+  </div>
+
+  <!-- AES-256-GCM Backup Passphrase Modal -->
+  <div class="modal no-print" id="modal-backup-pass">
+    <div class="modal-content" style="max-width:430px;">
+      <div class="modal-header">
+        <h3 id="backup-pass-title" data-i18n="modal_backup_pass_title">تشفير النسخة الاحتياطية (AES-256)</h3>
+        <button type="button" onclick="cancelBackupPassModal()">✕</button>
+      </div>
+      <p id="backup-pass-desc" class="muted-small" style="margin-bottom:12px;" data-i18n="backup_pass_desc">أدخل كلمة سر قوية لتشفير/فك تشفير ملف النسخة الاحتياطية محلياً بتشفير حقيقي AES-256-GCM.</p>
+      <form onsubmit="submitBackupPassModal(event)">
+        <div class="form-group">
+          <input type="password" id="backup-pass-input" class="form-control" dir="ltr" minlength="6" required placeholder="••••••••">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;" data-i18n="btn_confirm">تأكيد</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Mobile Bottom Navigation Bar (Android APK & Phones) -->
+  <nav id="mobile-bottom-nav" class="mobile-bottom-nav no-print" style="display:none;" aria-label="Mobile Navigation">
+    <button type="button" class="mob-nav-btn active" data-mob-sec="dashboard" onclick="switchSection('dashboard')">
+      <i class="fa-solid fa-house"></i><span data-i18n="mob_home">الرئيسية</span>
+    </button>
+    <button type="button" class="mob-nav-btn" data-mob-sec="students" onclick="switchSection('students')">
+      <i class="fa-solid fa-user-graduate"></i><span data-i18n="mob_students">الطلاب</span>
+    </button>
+    <button type="button" class="mob-nav-fab" onclick="openQRScannerModal()" aria-label="QR Scanner">
+      <i class="fa-solid fa-qrcode"></i>
+    </button>
+    <button type="button" class="mob-nav-btn" data-mob-sec="attendance" onclick="switchSection('attendance')">
+      <i class="fa-solid fa-calendar-check"></i><span data-i18n="mob_attendance">الحضور</span>
+    </button>
+    <button type="button" class="mob-nav-btn" onclick="document.querySelector('.sidebar').classList.toggle('open')">
+      <i class="fa-solid fa-bars"></i><span data-i18n="mob_more">المزيد</span>
+    </button>
+  </nav>
+
+  <!-- Main Application Script -->
+  <script src="./app.js"></script>
+</body>
+</html>

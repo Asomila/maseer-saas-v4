@@ -1,0 +1,20 @@
+{
+  "name": "Maseer SaaS — نظام مسير لإدارة المؤسسات التعليمية",
+  "short_name": "مسير Maseer",
+  "description": "نظام إدارة شامل ومتزامن للمدارس والجمعيات والمراكز التعليمية",
+  "start_url": "/",
+  "display": "standalone",
+  "orientation": "any",
+  "background_color": "#0f172a",
+  "theme_color": "#1e3a8a",
+  "dir": "rtl",
+  "lang": "ar",
+  "icons": [
+    {
+      "src": "/icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

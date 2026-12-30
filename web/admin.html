@@ -1,0 +1,359 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl" data-theme="dark">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maseer Control Center | لوحة تحكم المطور</title>
+  <meta name="robots" content="noindex, nofollow">
+  <link rel="icon" type="image/svg+xml" href="/icon.svg">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+  <link rel="stylesheet" href="/admin/style.css">
+</head>
+<body>
+  <div id="toast-wrap" class="toast-wrap" aria-live="polite"></div>
+
+  <!-- ================= LOGIN + TELEGRAM 2FA GATE ================= -->
+  <div id="auth-screen" class="auth-screen">
+    <div class="auth-bg-glow g1"></div>
+    <div class="auth-bg-glow g2"></div>
+    <div class="auth-card">
+      <div class="auth-brand">
+        <div class="brand-orb"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <h1>Maseer Control Center</h1>
+          <p>لوحة تحكم المطور — متزامنة لحظياً مع تيليجرام وD1</p>
+        </div>
+      </div>
+
+      <!-- Step 1: Username & Password -->
+      <form id="sa-login-form">
+        <div class="field">
+          <label for="sa-username">اسم مستخدم المطور</label>
+          <input id="sa-username" type="text" dir="ltr" autocomplete="username" placeholder="admin" required>
+        </div>
+        <div class="field">
+          <label for="sa-password">كلمة المرور</label>
+          <input id="sa-password" type="password" dir="ltr" autocomplete="current-password" placeholder="••••••••••" required>
+        </div>
+        <div id="sa-login-error" class="error-box hidden"></div>
+        <button id="sa-login-btn" type="submit" class="btn btn-primary full">
+          <i class="fa-solid fa-right-to-bracket"></i> <span>دخول آمن</span>
+        </button>
+      </form>
+
+      <!-- Step 2: Telegram 2FA Verification -->
+      <div id="sa-2fa-panel" class="hidden">
+        <div class="twofa-banner">
+          <i class="fa-brands fa-telegram"></i>
+          <div>
+            <strong>تحقق ثنائي عبر تيليجرام</strong>
+            <p>تم إرسال رمز مكوّن من 6 أرقام إلى بوت الإدارة مع زر موافقة فورية.</p>
+          </div>
+        </div>
+        <form id="sa-2fa-form">
+          <div class="field">
+            <label for="sa-otp-input">أدخل الرمز (أو اضغط موافقة من تيليجرام)</label>
+            <input id="sa-otp-input" class="otp-input" type="text" dir="ltr" inputmode="numeric" maxlength="6" placeholder="000000" required>
+          </div>
+          <div class="twofa-meta">
+            <span><span class="pulse-dot"></span> جاري انتظار الموافقة من تيليجرام...</span>
+            <strong id="sa-2fa-timer" dir="ltr">05:00</strong>
+          </div>
+          <div id="sa-2fa-error" class="error-box hidden"></div>
+          <button id="sa-2fa-btn" type="submit" class="btn btn-success full">
+            <i class="fa-solid fa-check-double"></i> <span>تأكيد الدخول</span>
+          </button>
+          <button id="sa-2fa-cancel" type="button" class="btn btn-ghost full mt-2">
+            إلغاء والعودة
+          </button>
+        </form>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN ADMIN APP ================= -->
+  <div id="admin-shell" class="admin-shell hidden">
+    <aside id="admin-sidebar" class="sidebar">
+      <div class="sidebar-brand">
+        <div class="brand-orb sm"><i class="fa-solid fa-shield-halved"></i></div>
+        <div>
+          <strong>Maseer Admin</strong>
+          <small>v4.0 • Control Center</small>
+        </div>
+      </div>
+
+      <nav class="nav-list">
+        <button type="button" class="nav-item active" data-sec="overview"><i class="fa-solid fa-gauge-high"></i><span>نظرة عامة</span></button>
+        <button type="button" class="nav-item" data-sec="orgs"><i class="fa-solid fa-building-columns"></i><span>المؤسسات</span></button>
+        <button type="button" class="nav-item" data-sec="upgrades"><i class="fa-solid fa-rocket"></i><span>طلبات الترقية</span><span id="nav-upg-badge" class="pill-count hidden">0</span></button>
+        <button type="button" class="nav-item" data-sec="packages"><i class="fa-solid fa-cubes"></i><span>الباقات والميزات</span></button>
+        <button type="button" class="nav-item" data-sec="codes"><i class="fa-solid fa-key"></i><span>أكواد التفعيل</span></button>
+        <button type="button" class="nav-item" data-sec="broadcasts"><i class="fa-solid fa-bullhorn"></i><span>الإعلانات</span></button>
+        <button type="button" class="nav-item" data-sec="releases"><i class="fa-solid fa-cloud-arrow-down"></i><span>إصدارات EXE / APK</span></button>
+        <button type="button" class="nav-item" data-sec="security"><i class="fa-solid fa-lock"></i><span>الأمان وتيليجرام</span></button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="admin-user-chip">
+          <i class="fa-solid fa-user-shield"></i>
+          <span id="sa-admin-name">admin</span>
+        </div>
+        <button id="sa-logout-btn" type="button" class="btn btn-danger-soft full">
+          <i class="fa-solid fa-arrow-right-from-bracket"></i><span>تسجيل الخروج</span>
+        </button>
+      </div>
+    </aside>
+
+    <div class="main-col">
+      <header class="topbar">
+        <div class="topbar-start">
+          <button id="sa-menu-toggle" type="button" class="icon-btn mobile-only" aria-label="Menu"><i class="fa-solid fa-bars"></i></button>
+          <h2 id="sa-page-title">نظرة عامة على المنصة</h2>
+        </div>
+        <div class="topbar-end">
+          <a href="/" class="btn btn-ghost sm" target="_blank" rel="noopener"><i class="fa-solid fa-arrow-up-right-from-square"></i><span>فتح الموقع</span></a>
+          <button id="sa-refresh-btn" type="button" class="icon-btn" title="تحديث البيانات"><i class="fa-solid fa-rotate"></i></button>
+          <button id="sa-theme-btn" type="button" class="icon-btn" title="تبديل المظهر"><i class="fa-solid fa-sun"></i></button>
+        </div>
+      </header>
+
+      <main class="content">
+        <!-- 1. OVERVIEW -->
+        <section id="sec-overview" class="sec active">
+          <div class="kpi-grid" id="ov-kpi-grid"></div>
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-hourglass-half text-warn"></i> اشتراكات تنتهي خلال 7 أيام</h3>
+                <button id="ov-btn-new-org" type="button" class="btn btn-primary sm"><i class="fa-solid fa-plus"></i> مؤسسة جديدة</button>
+              </div>
+              <div class="table-wrap" id="ov-expiring-wrap"></div>
+            </div>
+            <div class="panel">
+              <div class="panel-head">
+                <h3><i class="fa-solid fa-chart-line text-accent"></i> مؤسسات قريبة من حد الطلاب (≥85%)</h3>
+              </div>
+              <div class="table-wrap" id="ov-capacity-wrap"></div>
+            </div>
+          </div>
+          <div class="panel mt-4">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-clock-rotate-left"></i> آخر الإجراءات (تيليجرام + لوحة المطور)</h3>
+            </div>
+            <div class="table-wrap" id="ov-audit-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 2. ORGANIZATIONS -->
+        <section id="sec-orgs" class="sec">
+          <div class="panel">
+            <div class="panel-head wrap">
+              <div class="filters">
+                <input id="orgs-search" type="text" placeholder="بحث بالاسم أو المستخدم أو المعرّف...">
+                <select id="orgs-status-filter">
+                  <option value="all">كل الحالات</option>
+                  <option value="active">نشطة</option>
+                  <option value="trial">تجريبية</option>
+                  <option value="expired">منتهية</option>
+                  <option value="blocked">محظورة</option>
+                </select>
+                <select id="orgs-pkg-filter"><option value="all">كل الباقات</option></select>
+              </div>
+              <button id="btn-open-create-org" type="button" class="btn btn-primary"><i class="fa-solid fa-plus"></i> إنشاء مؤسسة</button>
+            </div>
+            <div class="table-wrap" id="orgs-table-wrap"></div>
+            <div id="orgs-pagination" class="pagination"></div>
+          </div>
+        </section>
+
+        <!-- 3. UPGRADE REQUESTS -->
+        <section id="sec-upgrades" class="sec">
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-rocket text-purple"></i> صندوق طلبات الترقية (متزامن مع تيليجرام)</h3>
+            </div>
+            <div class="table-wrap" id="upgrades-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 4. PACKAGES & FEATURES -->
+        <section id="sec-packages" class="sec">
+          <div class="panel">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-cubes text-accent"></i> إدارة الباقات ومصفوفة الميزات</h3>
+              <button id="btn-open-create-pkg" type="button" class="btn btn-primary"><i class="fa-solid fa-plus"></i> باقة جديدة</button>
+            </div>
+            <div id="packages-grid" class="cards-grid"></div>
+          </div>
+        </section>
+
+        <!-- 5. ACTIVATION CODES -->
+        <section id="sec-codes" class="sec">
+          <div class="panel">
+            <div class="panel-head wrap">
+              <h3><i class="fa-solid fa-key text-warn"></i> مصنع أكواد التفعيل والتجديد</h3>
+              <div class="inline-form">
+                <select id="code-gen-pkg"></select>
+                <input id="code-gen-days" type="number" value="30" min="1" max="3650" title="عدد الأيام">
+                <input id="code-gen-count" type="number" value="5" min="1" max="50" title="الكمية">
+                <button id="btn-gen-codes" type="button" class="btn btn-primary"><i class="fa-solid fa-wand-magic-sparkles"></i> توليد</button>
+                <button id="btn-export-codes" type="button" class="btn btn-ghost"><i class="fa-solid fa-download"></i> CSV</button>
+              </div>
+            </div>
+            <div id="last-generated-codes" class="generated-box hidden"></div>
+            <div class="table-wrap" id="codes-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 6. BROADCASTS -->
+        <section id="sec-broadcasts" class="sec">
+          <div class="panel">
+            <div class="panel-head"><h3><i class="fa-solid fa-bullhorn text-purple"></i> نشر إعلان عام أو موجّه</h3></div>
+            <form id="bc-form" class="bc-form">
+              <textarea id="bc-message" rows="2" placeholder="اكتب نص الإعلان أو تنبيه الصيانة..." required></textarea>
+              <div class="grid-4">
+                <select id="bc-kind">
+                  <option value="info">معلومة (أزرق/بنفسجي)</option>
+                  <option value="warning">تحذير (أصفر)</option>
+                  <option value="maintenance">صيانة (أحمر)</option>
+                </select>
+                <select id="bc-target-pkg"><option value="">لكل الباقات</option></select>
+                <input id="bc-target-org" type="text" placeholder="معرّف مؤسسة محددة (اختياري)">
+                <input id="bc-expires" type="datetime-local" title="تاريخ الانتهاء (اختياري)">
+              </div>
+              <button type="submit" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> نشر الإعلان فوراً</button>
+            </form>
+          </div>
+          <div class="panel mt-4">
+            <div class="panel-head"><h3>سجل الإعلانات</h3></div>
+            <div class="table-wrap" id="bc-table-wrap"></div>
+          </div>
+        </section>
+
+        <!-- 7. APP RELEASES -->
+        <section id="sec-releases" class="sec">
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head"><h3><i class="fa-brands fa-windows text-accent"></i> إصدار سطح المكتب (Windows .EXE)</h3></div>
+              <form id="rel-win-form" class="stack-form">
+                <input id="rel-win-ver" type="text" dir="ltr" placeholder="4.0.0" required>
+                <input id="rel-win-url" type="url" dir="ltr" placeholder="https://github.com/.../Maseer-Setup.exe" required>
+                <textarea id="rel-win-notes" rows="2" placeholder="ملاحظات التحديث..."></textarea>
+                <label class="check-row"><input id="rel-win-mandatory" type="checkbox"> تحديث إجباري</label>
+                <button type="submit" class="btn btn-primary">حفظ إصدار Windows</button>
+              </form>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3><i class="fa-brands fa-android text-success"></i> إصدار الأندرويد (Android .APK)</h3></div>
+              <form id="rel-and-form" class="stack-form">
+                <input id="rel-and-ver" type="text" dir="ltr" placeholder="4.0.0" required>
+                <input id="rel-and-url" type="url" dir="ltr" placeholder="https://github.com/.../Maseer.apk" required>
+                <textarea id="rel-and-notes" rows="2" placeholder="ملاحظات التحديث..."></textarea>
+                <label class="check-row"><input id="rel-and-mandatory" type="checkbox"> تحديث إجباري</label>
+                <button type="submit" class="btn btn-success">حفظ إصدار Android</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <!-- 8. SECURITY & TELEGRAM -->
+        <section id="sec-security" class="sec">
+          <div class="two-col">
+            <div class="panel">
+              <div class="panel-head"><h3><i class="fa-brands fa-telegram text-accent"></i> صحة بوت تيليجرام والمزامنة</h3></div>
+              <div id="tg-health-box" class="health-grid"></div>
+              <div class="btn-row mt-3">
+                <button id="btn-tg-test" type="button" class="btn btn-primary"><i class="fa-solid fa-paper-plane"></i> إرسال رسالة اختبار</button>
+                <button id="btn-tg-webhook" type="button" class="btn btn-success"><i class="fa-solid fa-link"></i> ربط Webhook مع Secret Token</button>
+              </div>
+            </div>
+            <div class="panel">
+              <div class="panel-head"><h3><i class="fa-solid fa-database text-purple"></i> إحصائيات قاعدة D1</h3></div>
+              <div id="d1-stats-box" class="health-grid"></div>
+            </div>
+          </div>
+          <div class="panel mt-4">
+            <div class="panel-head">
+              <h3><i class="fa-solid fa-user-lock text-danger"></i> محاولات الدخول المقفولة</h3>
+              <button id="btn-clear-lockouts" type="button" class="btn btn-ghost sm"><i class="fa-solid fa-broom"></i> مسح الكل</button>
+            </div>
+            <div class="table-wrap" id="lockouts-table-wrap"></div>
+          </div>
+          <div class="panel mt-4">
+            <div class="panel-head"><h3><i class="fa-solid fa-shield"></i> سجل تدقيق المطور الموحّد (Web + Telegram)</h3></div>
+            <div class="table-wrap" id="sa-audit-table-wrap"></div>
+          </div>
+        </section>
+      </main>
+    </div>
+  </div>
+
+  <!-- ================= MODALS ================= -->
+  <div id="modal-create-org" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3>إنشاء مؤسسة جديدة</h3>
+        <button type="button" class="icon-btn modal-close" data-close="modal-create-org"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="create-org-form" class="stack-form">
+        <div class="field"><label>اسم المؤسسة</label><input id="new-org-name" required></div>
+        <div class="grid-2">
+          <div class="field"><label>اسم المدير</label><input id="new-org-admin"></div>
+          <div class="field"><label>اسم المستخدم (اختياري)</label><input id="new-org-user" dir="ltr" placeholder="توليد تلقائي"></div>
+        </div>
+        <div class="grid-2">
+          <div class="field"><label>الباقة</label><select id="new-org-pkg"></select></div>
+          <div class="field"><label>المدة بالأيام</label><input id="new-org-days" type="number" value="30" min="1"></div>
+        </div>
+        <div class="field"><label>كلمة المرور (اختياري - 6 أحرف+)</label><input id="new-org-pwd" dir="ltr" placeholder="توليد عشوائي آمن"></div>
+        <button type="submit" class="btn btn-primary full">إنشاء وتوليد رسالة الترحيب</button>
+      </form>
+      <div id="new-org-result" class="welcome-copy-box hidden"></div>
+    </div>
+  </div>
+
+  <div id="modal-org-detail" class="modal hidden">
+    <div class="modal-box wide">
+      <div class="modal-head">
+        <h3 id="od-title">تفاصيل المؤسسة</h3>
+        <button type="button" class="icon-btn modal-close" data-close="modal-org-detail"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="od-body"></div>
+    </div>
+  </div>
+
+  <div id="modal-package" class="modal hidden">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="pkg-modal-title">إدارة الباقة</h3>
+        <button type="button" class="icon-btn modal-close" data-close="modal-package"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <form id="pkg-form" class="stack-form">
+        <div class="grid-2">
+          <div class="field"><label>المعرّف (إنجليزي)</label><input id="pkg-id" dir="ltr" placeholder="pro_plus" required></div>
+          <div class="field"><label>الحد الأقصى للطلاب</label><input id="pkg-max" type="number" min="1" value="100" required></div>
+        </div>
+        <div class="field"><label>الاسم بالعربية</label><input id="pkg-name" required></div>
+        <div class="field"><label>السعر للعرض</label><input id="pkg-price" placeholder="5000 د.ج / شهرياً"></div>
+        <div class="field"><label>الوصف</label><textarea id="pkg-desc" rows="2"></textarea></div>
+        <div class="field"><label>الميزات المفعّلة</label><div id="pkg-feats-list" class="check-grid"></div></div>
+        <button type="submit" class="btn btn-primary full">حفظ الباقة</button>
+      </form>
+    </div>
+  </div>
+
+  <div id="modal-confirm" class="modal hidden">
+    <div class="modal-box sm">
+      <h3 id="confirm-title">تأكيد</h3>
+      <p id="confirm-msg" class="muted"></p>
+      <div class="btn-row mt-3">
+        <button id="confirm-ok" type="button" class="btn btn-danger flex-1">تأكيد</button>
+        <button id="confirm-cancel" type="button" class="btn btn-ghost flex-1">إلغاء</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="/admin/app.js"></script>
+</body>
+</html>

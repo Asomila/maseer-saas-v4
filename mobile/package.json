@@ -1,0 +1,13 @@
+{
+  "name": "maseer-mobile",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Maseer SaaS v4.0 Hybrid Native Android App (Capacitor)",
+  "dependencies": {
+    "@capacitor/android": "^6.2.0",
+    "@capacitor/core": "^6.2.0"
+  },
+  "devDependencies": {
+    "@capacitor/cli": "^6.2.0"
+  }
+}

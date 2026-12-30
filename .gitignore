@@ -1,0 +1,42 @@
+# Secrets & local deploy config (NEVER commit!)
+.cf_deploy_config.json
+.env
+*.env
+.env.*
+*.keystore
+*.jks
+*.p12
+*.pem
+key.properties
+
+# Python
+__pycache__/
+*.pyc
+*.pyo
+.venv/
+venv/
+
+# Node & builds
+node_modules/
+desktop/dist/
+desktop/src-tauri/target/
+mobile/www/
+mobile/android/
+mobile/ios/
+releases_output/
+*.apk
+*.aab
+*.exe
+*.msi
+*.dmg
+*.AppImage
+
+# Wrangler / Cloudflare local state
+.wrangler/
+.dev.vars
+
+# OS / Editor
+.DS_Store
+Thumbs.db
+.vscode/
+.idea/

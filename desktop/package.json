@@ -1,0 +1,13 @@
+{
+  "name": "maseer-desktop",
+  "private": true,
+  "version": "4.0.0",
+  "description": "Maseer SaaS v4.0 Lightweight Windows Desktop App (Tauri v2 — no Electron)",
+  "scripts": {
+    "tauri": "tauri",
+    "build": "tauri build"
+  },
+  "devDependencies": {
+    "@tauri-apps/cli": "^2.2.0"
+  }
+}

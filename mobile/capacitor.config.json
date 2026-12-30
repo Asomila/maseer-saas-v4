@@ -1,0 +1,18 @@
+{
+  "appId": "com.maseer.saas",
+  "appName": "Maseer",
+  "webDir": "www",
+  "bundledWebRuntime": false,
+  "server": {
+    "androidScheme": "https",
+    "allowNavigation": [
+      "maseer-worker.sife12445.workers.dev",
+      "*.workers.dev"
+    ]
+  },
+  "android": {
+    "allowMixedContent": false,
+    "captureInput": true,
+    "webContentsDebuggingEnabled": false
+  }
+}

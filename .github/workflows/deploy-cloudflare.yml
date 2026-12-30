@@ -1,0 +1,42 @@
+name: Deploy Cloudflare Worker (maseer-worker)
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+    paths:
+      - "backend/worker.js"
+      - "web/**"
+      - "scripts/build_assets.py"
+      - "deploy_cloudflare.py"
+      - ".github/workflows/deploy-cloudflare.yml"
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Build assets and verify bundle
+        run: python3 scripts/build_assets.py
+
+      - name: Deploy Worker in-place (preserving D1 & Secrets)
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+        run: |
+          if [ -z "$CLOUDFLARE_API_TOKEN" ]; then
+            echo "Skipping Cloudflare auto-deploy: CLOUDFLARE_API_TOKEN secret is not configured yet."
+            exit 0
+          fi
+          python3 deploy_cloudflare.py --worker-only --worker maseer-worker
